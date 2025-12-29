@@ -1,47 +1,31 @@
 import React, { useEffect, useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import { fetchCourses } from "../api/api";
+import { dummyCourses } from "../data/dummyCourses"; // Use dummy data instead of API
 
 const Courses = () => {
   const [courses, setCourses] = useState([]);
-  const [activeCourses, setActiveCourses] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [fadeSlide, setFadeSlide] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   const navigate = useNavigate();
   const COURSES_PER_PAGE = 6;
 
-  // ================= FETCH COURSES =================
+  // ================= LOAD COURSES =================
   useEffect(() => {
-    let mounted = true;
     setLoading(true);
-
-    fetchCourses()
-      .then((res) => {
-        if (mounted) {
-          const actives = res.data.filter((c) => c.active);
-          setCourses(actives);
-          setActiveCourses(actives);
-        }
-      })
-      .catch((err) => console.error("Error fetching courses:", err))
-      .finally(() => mounted && setLoading(false));
-
-    return () => (mounted = false);
+    // Simulate API fetch delay
+    setTimeout(() => {
+      const activeCourses = dummyCourses.filter((c) => true); // All are active
+      setCourses(activeCourses);
+      setLoading(false);
+    }, 500);
   }, []);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(activeCourses.length / COURSES_PER_PAGE)
-  );
-
+  const totalPages = Math.max(1, Math.ceil(courses.length / COURSES_PER_PAGE));
   const startIndex = (currentPage - 1) * COURSES_PER_PAGE;
-  const currentCourses = activeCourses.slice(
-    startIndex,
-    startIndex + COURSES_PER_PAGE
-  );
+  const currentCourses = courses.slice(startIndex, startIndex + COURSES_PER_PAGE);
 
   const goToPage = (page) => {
     if (page === currentPage) return;
@@ -64,7 +48,6 @@ const Courses = () => {
 
   return (
     <section className="w-full min-h-screen px-6 md:px-16 pt-28 pb-28 bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100 relative overflow-hidden">
-
       {/* HEADING */}
       <div className="text-center mb-12">
         <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -105,7 +88,7 @@ const Courses = () => {
                 {/* IMAGE */}
                 <div className="h-64 overflow-hidden">
                   <img
-                    src={course.imageUrl}
+                    src={course.images[0]} // fixed to use images array
                     alt={course.title}
                     className="w-full h-full object-cover"
                   />
@@ -116,7 +99,7 @@ const Courses = () => {
                   <h3 className="text-2xl font-semibold">{course.title}</h3>
                   <p className="text-gray-700 mt-2">{course.shortDescription}</p>
                   <p className="mt-2"><b>Schedule:</b> {course.schedule}</p>
-                  <p><b>Mode:</b> {course.mode}</p>
+                  <p><b>Duration:</b> {course.duration}</p>
                   <p><b>Price:</b> ₹{course.price}</p>
 
                   {/* BUTTONS */}
@@ -142,7 +125,7 @@ const Courses = () => {
       </div>
 
       {/* ================= PAGINATION BUTTONS ================= */}
-      {!loading && activeCourses.length > COURSES_PER_PAGE && (
+      {!loading && courses.length > COURSES_PER_PAGE && (
         <div className="flex justify-center items-center gap-4 mt-8">
           <button
             onClick={() => currentPage > 1 && goToPage(currentPage - 1)}

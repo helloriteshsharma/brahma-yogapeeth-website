@@ -10,7 +10,7 @@ const api = axios.create({
 });
 
 // ================= COURSES APIs =================
-export const fetchCourses = () => api.get("/courses");
+// export const fetchCourses = () => api.get("/courses");
 
 // ================= GALLERY APIs =================
 export const getGalleryImages = () => api.get("/gallery");
@@ -23,3 +23,16 @@ export const sendEnquiry = (data) =>
   api.post("/enquiries", data);
 
 export default api;
+
+
+import { dummyCourses } from "../data/dummyCourses";
+
+export const fetchCourses = () => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({
+        data: dummyCourses
+      });
+    }, 800); // simulate API delay
+  });
+};
