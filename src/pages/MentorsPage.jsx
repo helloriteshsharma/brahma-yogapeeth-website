@@ -32,7 +32,6 @@ const MentorsPage = () => {
     <section
       className="w-full min-h-screen px-6 md:px-16 p-28
                  bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100
-                 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900
                  relative overflow-hidden"
     >
       {/* Decorative blobs */}
@@ -47,7 +46,7 @@ const MentorsPage = () => {
             Mentors
           </span>
         </h2>
-        <p className="text-gray-700 dark:text-gray-300 max-w-xl mx-auto">
+        <p className="text-gray-700 max-w-xl mx-auto">
           Meet our experienced mentors who guide you through every step of
           your yoga journey.
         </p>
@@ -93,7 +92,7 @@ const MentorsPage = () => {
                 ${
                   currentPage === page
                     ? "bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 text-white"
-                    : "bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+                    : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                 }`}
             >
               {page}
