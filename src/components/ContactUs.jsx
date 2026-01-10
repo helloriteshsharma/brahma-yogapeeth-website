@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import contactBg from "../assets/yoga04.jpg";
 import { sendEnquiry } from "../api/api";
 
@@ -12,6 +12,7 @@ const ContactUs = () => {
 
   const [successMessage, setSuccessMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const timeoutRef = useRef(null);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -22,10 +23,21 @@ const ContactUs = () => {
     setLoading(true);
     setSuccessMessage("");
 
+    // Clear any previous timer
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+
     try {
       await sendEnquiry(formData);
       setSuccessMessage("Thank you! Your message has been sent successfully.");
       setFormData({ name: "", email: "", phone: "", message: "" });
+
+      // Auto hide after 3 seconds
+      timeoutRef.current = setTimeout(() => {
+        setSuccessMessage("");
+      }, 3000);
+
     } catch (error) {
       console.error(error);
       alert(
@@ -36,6 +48,15 @@ const ContactUs = () => {
       setLoading(false);
     }
   };
+
+  // Cleanup on component unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   return (
     <section
@@ -54,22 +75,19 @@ const ContactUs = () => {
           onSubmit={handleSubmit}
           className="relative overflow-hidden rounded-3xl p-8 space-y-1 w-full max-w-md mx-auto shadow-2xl bg-gradient-to-br from-blue-50 via-white to-blue-100 border border-white/30 backdrop-blur-xl order-1 md:order-2"
         >
-          {/* Gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 via-purple-500/10 to-pink-500/10 pointer-events-none" />
 
           <div className="relative z-10 space-y-5">
             {successMessage && (
-              <div className="bg-green-100 text-green-900 p-3 rounded-md text-center shadow-md">
+              <div className="bg-green-100 text-green-900 p-3 rounded-md text-center shadow-md transition-all">
                 {successMessage}
               </div>
             )}
 
-            {/* TITLE */}
             <h2 className="text-3xl font-extrabold text-center bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">
               Contact Us
             </h2>
 
-            {/* Name */}
             <input
               type="text"
               name="name"
@@ -80,7 +98,6 @@ const ContactUs = () => {
               className="w-full p-3 rounded-xl border focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
-            {/* Email */}
             <input
               type="email"
               name="email"
@@ -91,7 +108,6 @@ const ContactUs = () => {
               className="w-full p-3 rounded-xl border focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
-            {/* Phone */}
             <input
               type="text"
               name="phone"
@@ -102,7 +118,6 @@ const ContactUs = () => {
               className="w-full p-3 rounded-xl border focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
-            {/* Message */}
             <textarea
               name="message"
               required
@@ -112,7 +127,6 @@ const ContactUs = () => {
               className="w-full p-3 h-28 rounded-xl border resize-none focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
-            {/* Submit */}
             <button
               type="submit"
               disabled={loading}

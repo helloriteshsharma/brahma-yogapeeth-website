@@ -1,6 +1,9 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 
+
+
+
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -21,55 +24,59 @@ import CourseDetails from "./components/CourseDetails";
 
 function App() {
   return (
-    <div className="relative min-h-screen flex flex-col">
-      {/* Scroll to top on route change */}
-      <ScrollToTop />
+   
+      <div className="relative min-h-screen flex flex-col">
+        {/* Scroll to top on route change */}
+        <ScrollToTop />
 
-      {/* Navbar */}
-      <Navbar />
+        {/* Navbar */}
+        <Navbar />
 
-      {/* Main Content */}
-      <main className="flex-1">
-        <Routes>
-          {/* Home */}
-          <Route path="/" element={<Home />} />
+        {/* Main Content */}
+        <main className="flex-1">
+          <Routes>
+            {/* Home */}
+            <Route path="/" element={<Home />} />
 
-          {/* About & Mentors */}
-          <Route path="/about" element={<About />} />
-          <Route path="/about/mentors" element={<Mentors />} />
-          <Route path="/about/mentors/:id" element={<MentorDetails />} />
-          <Route path="/about-acharya" element={<AboutAcharyaPage />} />
+            {/* About & Mentors */}
+            <Route path="/about" element={<About />} />
+            <Route path="/about/mentors" element={<Mentors />} />
+            <Route path="/about/mentors/:id" element={<MentorDetails />} />
+            <Route path="/about-acharya" element={<AboutAcharyaPage />} />
 
-          {/* Courses */}
-          <Route path="/classes" element={<Classes />} />
-          <Route path="/courseDetails" element={<CourseDetails />} />
-          <Route path="/enroll" element={<EnrollPage />} />
+            {/* Courses */}
+            <Route path="/classes" element={<Classes />} />
+            <Route path="/courseDetails" element={<CourseDetails />} />
+            <Route path="/enroll" element={<EnrollPage />} />
 
-          {/* Blog & Gallery */}
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/gallery" element={<Gallery />} />
+            {/* Blog & Gallery */}
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/gallery" element={<Gallery />} />
 
-          {/* Contact */}
-          <Route path="/contact" element={<Contact />} />
+            {/* Contact */}
+            <Route path="/contact" element={<Contact />} />
 
-          {/* 404 Page */}
-          <Route
-            path="*"
-            element={
-              <div className="text-center mt-20 text-2xl font-semibold text-red-600">
-                404 - Page Not Found
-              </div>
-            }
-          />
-        </Routes>
+            {/* <Route path="/paypal-payment" element={<PayPalPayment />} /> */}
 
-        {/* Social Floating Buttons (WhatsApp & Instagram) */}
-        <SocialFloating />
-      </main>
+            {/* 404 Page */}
+            <Route
+              path="*"
+              element={
+                <div className="text-center mt-20 text-2xl font-semibold text-red-600">
+                  404 - Page Not Found
+                </div>
+              }
+            />
+          </Routes>
 
-      {/* Footer */}
-      <Footer />
-    </div>
+          {/* Social Floating Buttons (WhatsApp & Instagram) */}
+          <SocialFloating />
+        </main>
+
+        {/* Footer */}
+        <Footer />
+      </div>
+ 
   );
 }
 

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import { dummyCourses } from "../data/dummyCourses"; // Use dummy data instead of API
+import { getAllCourses } from "../api/api";
+import { mapBackendCourses } from "../utils/mapCourses";
 
 const Courses = () => {
   const [courses, setCourses] = useState([]);
@@ -14,21 +15,49 @@ const Courses = () => {
 
   // ================= LOAD COURSES =================
   useEffect(() => {
-    setLoading(true);
-    // Simulate API fetch delay
-    setTimeout(() => {
-      const activeCourses = dummyCourses.filter((c) => true); // All are active
-      setCourses(activeCourses);
-      setLoading(false);
-    }, 500);
+    const loadCourses = async () => {
+      try {
+        setLoading(true);
+
+        const data = await getAllCourses();
+        const mappedCourses = mapBackendCourses(data);
+
+        // ✅ Show only visible courses
+        const visibleCourses = mappedCourses.filter(
+          (course) => course.isVisible
+        );
+
+        setCourses(visibleCourses);
+      } catch (error) {
+        console.error("Failed to load courses", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadCourses();
   }, []);
 
-  const totalPages = Math.max(1, Math.ceil(courses.length / COURSES_PER_PAGE));
+  // ✅ Correct logging
+  useEffect(() => {
+    console.log("Loaded courses:", courses);
+  }, [courses]);
+
+  // ================= PAGINATION =================
+  const totalPages = Math.max(
+    1,
+    Math.ceil(courses.length / COURSES_PER_PAGE)
+  );
+
   const startIndex = (currentPage - 1) * COURSES_PER_PAGE;
-  const currentCourses = courses.slice(startIndex, startIndex + COURSES_PER_PAGE);
+  const currentCourses = courses.slice(
+    startIndex,
+    startIndex + COURSES_PER_PAGE
+  );
 
   const goToPage = (page) => {
     if (page === currentPage) return;
+
     setFadeSlide(false);
     setTimeout(() => {
       setCurrentPage(Math.min(Math.max(1, page), totalPages));
@@ -36,6 +65,7 @@ const Courses = () => {
     }, 200);
   };
 
+  // ================= NAVIGATION =================
   const handleEnrollClick = (course) =>
     navigate("/enroll", { state: { course } });
 
@@ -47,7 +77,7 @@ const Courses = () => {
   }, [currentPage]);
 
   return (
-    <section className="w-full min-h-screen px-6 md:px-16 pt-28 pb-28 bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100 relative overflow-hidden">
+    <section className="w-full min-h-screen px-6 md:px-16 pt-28 pb-28 bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100">
       {/* HEADING */}
       <div className="text-center mb-12">
         <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -73,7 +103,9 @@ const Courses = () => {
             ))}
           </div>
         ) : currentCourses.length === 0 ? (
-          <p className="text-center text-xl">No courses available at the moment.</p>
+          <p className="text-center text-xl">
+            No courses available at the moment.
+          </p>
         ) : (
           <div
             className={`grid gap-8 md:grid-cols-3 transition-all duration-500 ${
@@ -88,7 +120,13 @@ const Courses = () => {
                 {/* IMAGE */}
                 <div className="h-64 overflow-hidden">
                   <img
-                    src={course.images[0]} // fixed to use images array
+                    src={
+                      course.imageUrl ||
+                      course.optionImage1 ||
+                      course.optionImage2 ||
+                      course.optionImage3 ||
+                      "/placeholder.jpg"
+                    }
                     alt={course.title}
                     className="w-full h-full object-cover"
                   />
@@ -97,10 +135,22 @@ const Courses = () => {
                 {/* INFO */}
                 <div className="p-6 flex flex-col flex-1">
                   <h3 className="text-2xl font-semibold">{course.title}</h3>
-                  <p className="text-gray-700 mt-2">{course.shortDescription}</p>
-                  <p className="mt-2"><b>Schedule:</b> {course.schedule}</p>
-                  <p><b>Duration:</b> {course.duration}</p>
-                  <p><b>Price:</b> ₹{course.price}</p>
+
+                  <p className="text-gray-700 mt-2">
+                    {course.shortDescription}
+                  </p>
+
+                  <p className="mt-2">
+                    <b>Schedule:</b> {course.schedule}
+                  </p>
+
+                  <p>
+                    <b>Duration:</b> {course.duration}
+                  </p>
+
+                  <p>
+                    <b>Price:</b> ₹{course.price}
+                  </p>
 
                   {/* BUTTONS */}
                   <div className="flex gap-3 mt-auto pt-4">
@@ -124,7 +174,7 @@ const Courses = () => {
         )}
       </div>
 
-      {/* ================= PAGINATION BUTTONS ================= */}
+      {/* PAGINATION */}
       {!loading && courses.length > COURSES_PER_PAGE && (
         <div className="flex justify-center items-center gap-4 mt-8">
           <button
@@ -140,7 +190,9 @@ const Courses = () => {
           </span>
 
           <button
-            onClick={() => currentPage < totalPages && goToPage(currentPage + 1)}
+            onClick={() =>
+              currentPage < totalPages && goToPage(currentPage + 1)
+            }
             disabled={currentPage === totalPages}
             className="p-3 rounded-full bg-gray-800 text-white hover:bg-gray-700 disabled:opacity-40"
           >
