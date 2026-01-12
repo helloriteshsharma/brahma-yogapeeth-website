@@ -14,7 +14,6 @@ const AboutSections = ({ darkMode }) => {
 
   return (
     <section className={`w-full transition-colors duration-500 ${gradientBg}`}>
-      {/* ================= HERO ================= */}
       <div className="relative h-[60vh] min-h-[420px] w-full overflow-hidden">
         <img
           src={banner001}
@@ -34,7 +33,6 @@ const AboutSections = ({ darkMode }) => {
         </div>
       </div>
 
-      {/* ================= INTRO ================= */}
       <div className="max-w-7xl mx-auto px-6 md:px-16 py-14">
         <div className="text-center max-w-4xl mx-auto space-y-5">
           <h2 className="font-bold text-[clamp(1.6rem,3.5vw,2.6rem)]">
@@ -77,7 +75,6 @@ const AboutSections = ({ darkMode }) => {
         </div>
       </div>
 
-      {/* ================= SECTIONS ================= */}
       {[
         {
           title: ["Our ", "Mission"],
@@ -225,7 +222,6 @@ const AboutSections = ({ darkMode }) => {
         </div>
       ))}
 
-      {/* ================= QUOTE ================= */}
       <div className="max-w-4xl mx-auto px-6 py-14 text-center">
         <p className="font-semibold italic text-[clamp(1.2rem,3vw,1.6rem)] text-indigo-400">
           “Yoga is the journey of the self, through the self, to the self.”

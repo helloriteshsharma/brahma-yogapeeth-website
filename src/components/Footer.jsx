@@ -27,7 +27,6 @@ const Footer = ({ darkMode }) => {
           ${darkMode ? "bg-pink-500" : "bg-pink-300"}`}
       />
 
-      {/* CONTENT */}
       <div
         className="
           relative z-10 max-w-7xl mx-auto
@@ -37,7 +36,6 @@ const Footer = ({ darkMode }) => {
           gap-10 text-center sm:text-left
         "
       >
-        {/* BRAND */}
         <div className="space-y-4">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-wide">
             Brahma{" "}
@@ -58,7 +56,6 @@ const Footer = ({ darkMode }) => {
           </p>
         </div>
 
-        {/* QUICK LINKS */}
         <div>
           <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
           <ul className="space-y-2 text-sm">
@@ -80,7 +77,6 @@ const Footer = ({ darkMode }) => {
           </ul>
         </div>
 
-        {/* ABOUT */}
         <div>
           <h3 className="font-semibold text-lg mb-4">About</h3>
           <ul className="space-y-2 text-sm opacity-85">
@@ -91,7 +87,6 @@ const Footer = ({ darkMode }) => {
           </ul>
         </div>
 
-        {/* CONTACT */}
         <div className="space-y-3">
           <h3 className="font-semibold text-lg mb-4">Contact</h3>
           <p className="text-sm opacity-85">
@@ -123,7 +118,6 @@ const Footer = ({ darkMode }) => {
         </div>
       </div>
 
-      {/* DIVIDER */}
       <div
         className={`h-px mx-4 sm:mx-6 md:mx-16 opacity-40
           ${darkMode ? "bg-gray-600" : "bg-gray-300"}`}

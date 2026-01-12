@@ -60,7 +60,6 @@ const HomeContact = ({ darkMode }) => {
         }`}
       aria-label="Contact Section"
     >
-      {/* Decorative blobs */}
       <div
         className={`absolute top-0 -left-20 w-72 h-72 rounded-full blur-3xl animate-pulse-slow
           ${darkMode ? "bg-purple-500/30" : "bg-purple-200/30"}`}
@@ -70,7 +69,6 @@ const HomeContact = ({ darkMode }) => {
           ${darkMode ? "bg-pink-500/20" : "bg-pink-200/20"}`}
       />
 
-      {/* Centered Section Heading */}
       <h2 className="text-center font-bold  text-[clamp(1.6rem,3vw,2.5rem)]">
         Get in{" "}
         <span className={darkMode ? "text-blue-400" : "text-blue-600"}>
@@ -78,10 +76,8 @@ const HomeContact = ({ darkMode }) => {
         </span>
       </h2>
 
-      {/* Container */}
       <div className="max-w-7xl mx-auto w-full px-6 md:px-16 py-16 sm:py-20 grid md:grid-cols-2 gap-10 md:gap-16 items-start relative z-10">
 
-        {/* Right: Map */}
         <div
           className={`w-full h-[420px] rounded-3xl overflow-hidden shadow-2xl border
             ${darkMode ? "border-white/10" : "border-white/30"} order-2 md:order-1`}
@@ -90,13 +86,12 @@ const HomeContact = ({ darkMode }) => {
             title="Yoga Peeth Location"
             loading="lazy"
             className="w-full h-full filter grayscale hover:grayscale-0 transition duration-500"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.452716430075!2d77.29825207513756!3d30.08619708186578!2m3!1f0!2f0!3f0"
+             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.452716430075!2d77.29825207513756!3d30.08619708186578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3909039cb567f8cd%3A0x9f37b0f0d2f43228!2sRishikesh%2C%20Uttarakhand%2C%20India!5e0!3m2!1sen!2sin!4v1702273813620!5m2!1sen!2sin"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
 
-        {/* Left: Form */}
         <form
           onSubmit={handleSubmit}
           className={`relative overflow-hidden rounded-3xl p-8 space-y-5 w-full shadow-2xl backdrop-blur-xl
@@ -122,7 +117,6 @@ const HomeContact = ({ darkMode }) => {
               </div>
             )}
 
-            {/* Input Fields */}
             {["name", "email", "phone"].map((field) => (
               <input
                 key={field}

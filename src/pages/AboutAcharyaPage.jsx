@@ -14,13 +14,13 @@ const AboutAcharyaPage = ({ darkMode }) => {
             : "bg-gradient-to-r from-blue-50 via-white to-blue-100 text-gray-900"
         }`}
     >
-      {/* Acharya Profile */}
+ 
       <AcharyaProfile darkMode={darkMode} />
 
-      {/* Gallery */}
+
       <GalleryCarousel darkMode={darkMode} />
 
-      {/* Contact */}
+
       <ContactPage darkMode={darkMode} />
     </div>
   );

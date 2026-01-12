@@ -12,7 +12,6 @@ const ContactUs = ({ darkMode }) => {
   const [loading, setLoading] = useState(false);
   const timeoutRef = useRef(null);
 
-  // ---------------- Handlers ----------------
   const handleChange = useCallback((e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -48,7 +47,6 @@ const ContactUs = ({ darkMode }) => {
     return () => timeoutRef.current && clearTimeout(timeoutRef.current);
   }, []);
 
-  // ---------------- UI ----------------
   return (
     <section
       id="contact"
@@ -150,7 +148,7 @@ const ContactUs = ({ darkMode }) => {
             title="Yoga Peeth Location"
             loading="lazy"
             className="w-full h-full filter grayscale hover:grayscale-0 transition duration-500"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.452716430075!2d77.29825207513756!3d30.08619708186578!2m3!1f0!2f0!3f0"
+             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.452716430075!2d77.29825207513756!3d30.08619708186578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3909039cb567f8cd%3A0x9f37b0f0d2f43228!2sRishikesh%2C%20Uttarakhand%2C%20India!5e0!3m2!1sen!2sin!4v1702273813620!5m2!1sen!2sin"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
           />

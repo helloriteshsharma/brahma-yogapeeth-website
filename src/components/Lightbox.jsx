@@ -4,7 +4,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
   const [index, setIndex] = useState(Math.min(Math.max(0, startIndex), Math.max(0, images.length - 1)));
   const current = images[index];
 
-  // Lock background scroll while lightbox open
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -13,7 +12,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
     };
   }, []);
 
-  // Keyboard navigation
   const handleKey = useCallback(
     (e) => {
       if (e.key === "Escape") onClose();
@@ -40,16 +38,13 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
       aria-modal="true"
       role="dialog"
     >
-      {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden
       />
 
-      {/* Lightbox content */}
       <div className="relative z-10 max-w-[95%] max-h-[95%] w-full flex flex-col items-center">
-        {/* Close */}
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-20 text-2xl p-2 rounded-full bg-black/30 hover:bg-black/50 text-white"
@@ -58,7 +53,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
           ✕
         </button>
 
-        {/* Prev */}
         <button
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
           disabled={index === 0}
@@ -68,7 +62,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
           ‹
         </button>
 
-        {/* Next */}
         <button
           onClick={() => setIndex((i) => Math.min(images.length - 1, i + 1))}
           disabled={index === images.length - 1}
@@ -78,7 +71,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
           ›
         </button>
 
-        {/* Image */}
         <div className="w-full h-full flex items-center justify-center">
           <img
             src={current.imageUrl}
@@ -88,12 +80,10 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
           />
         </div>
 
-        {/* Caption & thumbnails */}
         <div className="mt-4 w-full max-w-3xl text-center text-white">
           <div className="text-lg font-semibold">{current.title}</div>
           {current.description && <div className="text-sm text-gray-200 mt-1">{current.description}</div>}
 
-          {/* thumbnails */}
           <div className="mt-4 flex items-center justify-center gap-2 overflow-x-auto py-2 px-1">
             {images.map((img, i) => (
               <button

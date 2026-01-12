@@ -12,7 +12,6 @@ const Gallery = ({ darkMode }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const IMAGES_PER_PAGE = 9;
 
-  // ================= FETCH GALLERY =================
   useEffect(() => {
     let mounted = true;
     const fetchGallery = async () => {
@@ -44,14 +43,12 @@ const Gallery = ({ darkMode }) => {
     return () => (mounted = false);
   }, []);
 
-  // ================= FILTER =================
   const handleFilter = (category) => {
     setSelectedCategory(category);
     setCurrentPage(1);
     setFilteredImages(category === "All" ? images : images.filter((img) => img.category === category));
   };
 
-  // ================= PAGINATION =================
   const totalPages = Math.max(1, Math.ceil(filteredImages.length / IMAGES_PER_PAGE));
   const startIndex = (currentPage - 1) * IMAGES_PER_PAGE;
   const currentImages = filteredImages.slice(startIndex, startIndex + IMAGES_PER_PAGE);
@@ -62,7 +59,6 @@ const Gallery = ({ darkMode }) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [currentPage, selectedCategory]);
 
-  // ================= BUTTON CLASS HELPER =================
   const buttonClass = (isSelected = false) => `
     relative px-6 py-3 rounded-md font-medium transition-all duration-300
     border ${isSelected 
@@ -79,7 +75,6 @@ const Gallery = ({ darkMode }) => {
     hover:before:opacity-70 hover:before:scale-150
   `;
 
-  // ================= HELPER TO CENTER LAST ROW RESPONSIVELY =================
   const getGridClasses = () => {
     let cols = 1; // default 1 column
     if (window.innerWidth >= 640 && window.innerWidth < 1024) cols = 2; // sm to md
@@ -117,9 +112,7 @@ const Gallery = ({ darkMode }) => {
           ${darkMode ? "bg-pink-500/20" : "bg-pink-200/20"}`}
       ></div>
 
-      {/* ================= CONTAINER WITH HERO PADDING ================= */}
       <div className="max-w-7xl mx-auto w-full px-6 md:px-16 flex flex-col">
-        {/* ================= TITLE ================= */}
         <h1 className="font-extrabold leading-tight text-center mb-6 text-[clamp(1.2rem,2vw,2.5rem)] md:text-[clamp(1.2rem,2.5vw,3rem)]">
           <span className={darkMode ? "text-gray-100" : "text-gray-900"}>
             Explore Moments Captured from{" "}
@@ -133,7 +126,6 @@ const Gallery = ({ darkMode }) => {
           </span>
         </h1>
 
-        {/* ================= CATEGORY FILTER ================= */}
         <div className="flex justify-center flex-wrap gap-3 mb-6 z-10 relative">
           {categories.map((cat) => (
             <button
@@ -161,7 +153,6 @@ const Gallery = ({ darkMode }) => {
           ))}
         </div>
 
-        {/* ================= IMAGE GRID ================= */}
         <div className={`${gridClass} grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-8 z-10 relative`}>
           {loading
             ? Array.from({ length: IMAGES_PER_PAGE }).map((_, i) => (
@@ -186,7 +177,6 @@ const Gallery = ({ darkMode }) => {
               ))}
         </div>
 
-        {/* ================= PAGINATION ================= */}
         {!loading && filteredImages.length > IMAGES_PER_PAGE && (
           <div className="flex justify-center items-center gap-4 mb-8 z-10 relative">
             <button

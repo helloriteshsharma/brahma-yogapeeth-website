@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, memo } from "react";
 import { FaStar } from "react-icons/fa";
 import { getTestimonials } from "../api/api";
 
-/* ---------------- CARD ---------------- */
+
 const TestimonialCard = memo(({ testimonial, darkMode }) => {
   const [expanded, setExpanded] = useState(false);
 
@@ -32,7 +32,7 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
             : "border-orange-400 bg-white text-gray-900"
         }`}
     >
-      {/* Image */}
+      
       <img
         src={testimonial.photoUrl}
         alt={testimonial.name}
@@ -45,12 +45,12 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
         "
       />
 
-      {/* Name */}
+   
       <h3 className="text-sm sm:text-base font-semibold mb-1">
         {testimonial.name}
       </h3>
 
-      {/* Rating */}
+
       <div className="flex gap-1 mb-3">
         {[...Array(5)].map((_, i) => (
           <FaStar
@@ -61,7 +61,7 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
         ))}
       </div>
       
-      {/* Feedback */}
+
       <p className="text-[0.82rem] sm:text-sm leading-snug opacity-90">
         {text}
         {isLong && (
@@ -77,7 +77,7 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
   );
 });
 
-/* ---------------- SECTION ---------------- */
+
 const Testimonials = ({ darkMode }) => {
   const [testimonials, setTestimonials] = useState([]);
 

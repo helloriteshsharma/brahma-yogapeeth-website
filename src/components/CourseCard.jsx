@@ -12,7 +12,6 @@ const CourseCard = ({ course, darkMode, onEnroll, onDetails }) => {
         }
         hover:scale-105 hover:shadow-2xl`}
     >
-      {/* IMAGE */}
       <div className="h-56 w-full overflow-hidden rounded-t-2xl">
         <img
           src={course.imageUrl}
@@ -21,14 +20,12 @@ const CourseCard = ({ course, darkMode, onEnroll, onDetails }) => {
         />
       </div>
 
-      {/* CONTENT */}
       <div className="p-4 md:p-5 flex flex-col flex-grow">
-        {/* TITLE */}
+
         <h3 className="text-lg md:text-xl font-bold line-clamp-2">
           {course.title}
         </h3>
 
-        {/* CATEGORY */}
         <p
           className={`mt-1 text-sm ${
             darkMode ? "text-gray-300" : "text-gray-600"
@@ -37,7 +34,6 @@ const CourseCard = ({ course, darkMode, onEnroll, onDetails }) => {
           {course.category || "Yoga Course"}
         </p>
 
-        {/* DESCRIPTION */}
         <p
           className={`mt-2 text-sm line-clamp-3 ${
             darkMode ? "text-gray-300" : "text-gray-600"
@@ -46,7 +42,6 @@ const CourseCard = ({ course, darkMode, onEnroll, onDetails }) => {
           {course.longDescription}
         </p>
 
-        {/* PRICE & RATING */}
         <div className="flex justify-between items-center mt-4">
           <span className="font-bold text-orange-500 text-lg">
             ₹{course.price}
@@ -54,7 +49,6 @@ const CourseCard = ({ course, darkMode, onEnroll, onDetails }) => {
           <span className="text-sm font-medium">⭐ {course.rating}</span>
         </div>
 
-        {/* BUTTONS (FIXED BOTTOM) */}
         <div className="mt-auto pt-5 flex gap-2">
           <button
             onClick={() => onEnroll(course)}

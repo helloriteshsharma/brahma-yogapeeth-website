@@ -4,7 +4,7 @@ import { mentors } from "../data/mentors";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const MentorsPage = ({ darkMode }) => {
-  const mentorsPerPage = 6; // 3 columns × 2 rows
+  const mentorsPerPage = 6; 
   const columns = 3;
   const [currentPage, setCurrentPage] = useState(1);
   const [fadeSlide, setFadeSlide] = useState(true);
@@ -40,7 +40,6 @@ const MentorsPage = ({ darkMode }) => {
             : "bg-gradient-to-br from-blue-50 via-white to-purple-100 text-gray-900"
         }`}
     >
-      {/* Decorative blobs */}
       <div
         className={`absolute top-0 -left-24 w-80 h-80 rounded-full blur-3xl animate-pulse-slow
           ${darkMode ? "bg-purple-500/30" : "bg-purple-300/30"}`}
@@ -50,7 +49,6 @@ const MentorsPage = ({ darkMode }) => {
           ${darkMode ? "bg-pink-500/20" : "bg-pink-300/30"}`}
       />
 
-      {/* Container */}
       <div className="max-w-7xl mx-auto w-full px-6 md:px-24 pt-24 pb-28 relative z-10">
         {/* Heading */}
         <div className="text-center mb-14">
@@ -76,7 +74,6 @@ const MentorsPage = ({ darkMode }) => {
           </p>
         </div>
 
-        {/* Mentor Rows */}
         <div className={`transition-all duration-500 ${fadeSlide ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
           {rows.map((row, rowIndex) => (
             <div
@@ -96,7 +93,6 @@ const MentorsPage = ({ darkMode }) => {
           ))}
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="flex justify-center items-center gap-4 mt-12">
             <button

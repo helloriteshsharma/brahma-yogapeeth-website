@@ -8,7 +8,7 @@ import HeroTestimonialsCarousel from '../components/HeroTestimonialsCarousel';
 import GalleryCarousel from '../components/GalleryCarousel';
 import HomeContact from '../components/HomeContact';
 
-const Home = ({ darkMode }) => {  // <-- receive darkMode from App
+const Home = ({ darkMode }) => {  
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -16,9 +16,9 @@ const Home = ({ darkMode }) => {  // <-- receive darkMode from App
 
   return (
     <div className={`w-full overflow-x-hidden transition-colors duration-500 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
-      {/* Hero Section */}
+     
       <section className="w-full">
-        <Hero darkMode={darkMode} />  {/* <-- pass darkMode to Hero */}
+        <Hero darkMode={darkMode} /> 
       </section>
 
       <section className="w-full">

@@ -23,14 +23,12 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
 
   const intervalRef = useRef(null);
 
-  /* ================= FETCH ================= */
   useEffect(() => {
     getTestimonials()
       .then((res) => setTestimonials(res.data || []))
       .catch(console.error);
   }, []);
 
-  /* ================= RESPONSIVE ================= */
   useEffect(() => {
     const update = () => {
       if (window.innerWidth < 640) setCardsPerView(1);
@@ -42,7 +40,6 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  /* ================= AUTO SLIDE ================= */
   useEffect(() => {
     if (testimonials.length <= cardsPerView || modalTestimonial) return;
 
@@ -55,7 +52,6 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
     return () => clearInterval(intervalRef.current);
   }, [testimonials, cardsPerView, modalTestimonial]);
 
-  /* ================= NAV ================= */
   const prevSlide = useCallback(() => {
     setCurrentIndex((prev) =>
       prev === 0 ? testimonials.length - cardsPerView : prev - 1
@@ -68,7 +64,6 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
     );
   }, [testimonials.length, cardsPerView]);
 
-  /* ================= MODAL ================= */
   const handleReadMore = useCallback((t) => {
     setModalTestimonial(t);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(t));
@@ -81,13 +76,11 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
     document.body.style.overflow = "auto";
   }, []);
 
-  /* ================= CALCULATIONS ================= */
   const visibleWidth =
     cardsPerView * CARD_WIDTH + (cardsPerView - 1) * GAP;
 
   const translateX = currentIndex * (CARD_WIDTH + GAP);
 
-  /* ================= CARDS ================= */
   const cards = useMemo(
     () =>
       testimonials.map((t) => {

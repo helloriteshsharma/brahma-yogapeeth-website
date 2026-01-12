@@ -5,6 +5,8 @@ import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+import { PAYPAL_CLIENT_ID } from "../config/env"; 
+
 const EnrollPage = ({ darkMode }) => {
   const { state } = useLocation();
   const navigate = useNavigate();
@@ -99,9 +101,9 @@ const EnrollPage = ({ darkMode }) => {
   return (
     <PayPalScriptProvider
       options={{
-        "client-id":
-          "ARKTG37P_qJkSfljqKOm1FpGH_NnDC1ZUP99z5z7RqsG4vdzU0qG_zxHLMDoXfnu-XC9LFJsYRSFFL5g",
+        "client-id": PAYPAL_CLIENT_ID, // ✅ Use env variable here
         currency: "INR",
+        intent: "capture",
       }}
     >
       <ToastContainer />
@@ -123,7 +125,7 @@ const EnrollPage = ({ darkMode }) => {
         />
 
         <div className="relative max-w-7xl mx-auto grid md:grid-cols-3 gap-8 z-10">
-          {/* SUMMARY CARD (mobile first) */}
+          {/* SUMMARY CARD */}
           <div
             className={`p-6 rounded-xl shadow-xl h-fit
             ${darkMode ? "bg-gray-900 text-gray-100" : "bg-white text-gray-900"}
@@ -148,9 +150,7 @@ const EnrollPage = ({ darkMode }) => {
             )}
 
             <hr
-              className={`my-4 ${
-                darkMode ? "border-gray-700" : "border-gray-300"
-              }`}
+              className={`my-4 ${darkMode ? "border-gray-700" : "border-gray-300"}`}
             />
 
             <div className="flex justify-between font-bold text-lg">
@@ -170,7 +170,7 @@ const EnrollPage = ({ darkMode }) => {
                 <h2 className="text-3xl font-bold mb-6 text-center md:text-left">
                   User Information
                 </h2>
-
+                {/* User info inputs */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                   {["fullName", "email", "phone", "country"].map((field) => (
                     <div key={field} className="flex flex-col">
@@ -243,7 +243,7 @@ const EnrollPage = ({ darkMode }) => {
                   )}
                 </div>
 
-                {/* Step 1 buttons (mobile: next first) */}
+                {/* Step 1 buttons */}
                 <div className="flex flex-col sm:flex-row gap-4 mt-4">
                   <button
                     onClick={() => validateUserInfo() && setStep(2)}
@@ -275,9 +275,7 @@ const EnrollPage = ({ darkMode }) => {
 
                 <div className="flex flex-col gap-4 mb-6">
                   <label
-                    className={`font-medium ${
-                      darkMode ? "text-gray-200" : "text-gray-800"
-                    }`}
+                    className={`font-medium ${darkMode ? "text-gray-200" : "text-gray-800"}`}
                   >
                     Payment Mode
                   </label>
@@ -359,11 +357,7 @@ const EnrollPage = ({ darkMode }) => {
               className={`p-10 rounded-xl shadow-lg text-center max-w-sm
                 ${darkMode ? "bg-gray-900 text-gray-100" : "bg-white text-gray-900"}`}
             >
-              <h2
-                className={`text-2xl font-bold mb-4 ${
-                  darkMode ? "text-green-400" : "text-green-600"
-                }`}
-              >
+              <h2 className={`text-2xl font-bold mb-4 ${darkMode ? "text-green-400" : "text-green-600"}`}>
                 Enrollment Successful!
               </h2>
               <p className={`${darkMode ? "text-gray-200" : "text-gray-800"} mb-4`}>

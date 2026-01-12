@@ -13,7 +13,7 @@ const Hero = ({ darkMode }) => {  // receive darkMode as prop from Navbar
         ${darkMode ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700" : "bg-gradient-to-r from-blue-50 via-white to-blue-100"}`}
       aria-label="Hero section"
     >
-      {/* Decorative blobs */}
+      
       <div
         className={`absolute top-0 -left-20 w-72 h-72 rounded-full blur-3xl animate-pulse-slow
           ${darkMode ? "bg-purple-500/30" : "bg-purple-200/30"}`}
@@ -23,7 +23,6 @@ const Hero = ({ darkMode }) => {  // receive darkMode as prop from Navbar
           ${darkMode ? "bg-pink-500/20" : "bg-pink-200/20"}`}
       ></div>
 
-      {/* Container */}
       <div className="max-w-7xl mx-auto w-full px-6 md:px-16 py-16 sm:py-20 grid md:grid-cols-2 gap-10 md:gap-16 items-center relative z-10">
         {/* Left Content */}
         <div className="flex flex-col space-y-6 text-center md:text-left">
@@ -56,7 +55,6 @@ const Hero = ({ darkMode }) => {  // receive darkMode as prop from Navbar
               Explore Courses →
             </button>
 
-            {/* Contact Button with radial hover */}
             <button
               onClick={goToContact}
               className={`relative overflow-hidden px-6 py-3 rounded-md font-medium transition-all duration-300 ease-out
@@ -72,7 +70,7 @@ const Hero = ({ darkMode }) => {  // receive darkMode as prop from Navbar
           </div>
         </div>
 
-        {/* Right Image */}
+   
         <div className="w-full flex justify-center md:justify-end mt-10 md:mt-0">
           <div className="relative w-full max-w-xs sm:max-w-sm md:max-w-[360px] aspect-square overflow-hidden rounded-2xl shadow-xl group">
             <img

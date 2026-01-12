@@ -23,7 +23,6 @@ const MentorDetails = ({ darkMode }) => {
     >
       <div className="max-w-4xl mx-auto flex flex-col items-center gap-6 md:gap-8">
 
-        {/* Name & Speciality */}
         <div className="text-center">
           <h1 className="text-2xl md:text-3xl font-bold">{mentor.name}</h1>
           <p className={`text-base md:text-lg font-medium mt-1
@@ -32,7 +31,6 @@ const MentorDetails = ({ darkMode }) => {
           </p>
         </div>
 
-        {/* Image */}
         <div className="w-48 h-48 md:w-64 md:h-64">
           <img
             src={mentor.image}
@@ -41,7 +39,6 @@ const MentorDetails = ({ darkMode }) => {
           />
         </div>
 
-        {/* Description */}
         <div className="text-center space-y-3 text-sm md:text-base max-w-3xl">
           {mentor.desc.map((para, idx) => (
             <p key={idx} className={`${darkMode ? "text-gray-300 opacity-90" : "text-gray-700 opacity-90"}`}>
@@ -50,7 +47,6 @@ const MentorDetails = ({ darkMode }) => {
           ))}
         </div>
 
-        {/* Social Icons */}
         <div className="flex gap-4 md:gap-6 text-2xl md:text-3xl mt-4">
           {mentor.instagram && (
             <a
@@ -78,7 +74,6 @@ const MentorDetails = ({ darkMode }) => {
           )}
         </div>
 
-        {/* Back Button */}
         <div className="mt-6 md:mt-8">
           <Link
             to="/about/mentors"

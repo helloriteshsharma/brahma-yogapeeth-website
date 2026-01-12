@@ -1,8 +1,6 @@
 import { getAllCourses } from "../api/api";
 
-/**
- * Fetch courses from backend and map them
- */
+
 export const fetchAndMapCourses = async () => {
   try {
     const data = await getAllCourses();
@@ -13,9 +11,7 @@ export const fetchAndMapCourses = async () => {
   }
 };
 
-/**
- * Maps CourseResponseDTO (single or list)
- */
+
 export const mapBackendCourses = (data) => {
   if (!data) return [];
 

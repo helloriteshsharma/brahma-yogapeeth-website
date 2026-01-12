@@ -11,7 +11,6 @@ const Navbar = ({ darkMode, setDarkMode }) => {
   const [scrolled, setScrolled] = useState(false);
   const ticking = useRef(false);
 
-  /* ================= SCROLL EFFECT ================= */
   useEffect(() => {
     const onScroll = () => {
       if (!ticking.current) {
@@ -26,7 +25,6 @@ const Navbar = ({ darkMode, setDarkMode }) => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* ================= LINK STYLES ================= */
   const linkBase = useMemo(
     () =>
       "relative font-medium transition-colors duration-300 " +
@@ -49,7 +47,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
         } h-16 shadow-md`}
     >
       <div className="max-w-7xl mx-auto h-full px-6 md:px-16 flex items-center justify-between">
-        {/* ================= LOGO ================= */}
+
         <NavLink to="/" className="flex items-center shrink-0">
           <img
             src={darkMode ? darkImage : lightImage}
@@ -58,7 +56,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
           />
         </NavLink>
 
-        {/* ================= DESKTOP MENU ================= */}
+
         <div className="hidden md:flex items-center gap-6 lg:gap-8 text-[1rem]">
           <NavLink to="/" className={({ isActive }) => (isActive ? activeLink : linkBase)}>Home</NavLink>
 
@@ -90,8 +88,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
           <NavLink to="/gallery" className={({ isActive }) => (isActive ? activeLink : linkBase)}>Gallery</NavLink>
           <NavLink to="/contact" className={({ isActive }) => (isActive ? activeLink : linkBase)}>Contact</NavLink>
 
-          {/* ================= PNG DARK/LIGHT TOGGLE ================= */}
-         {/* ================= PNG DARK/LIGHT TOGGLE WITH BORDER ================= */}
+   
                 <button
                   onClick={() => setDarkMode(!darkMode)}
                   className={`ml-4 p-2 rounded-md border-2 transition-transform duration-500 hover:scale-110
@@ -106,13 +103,13 @@ const Navbar = ({ darkMode, setDarkMode }) => {
 
         </div>
 
-        {/* ================= MOBILE TOGGLE ================= */}
+       
         <button className="md:hidden text-3xl" onClick={() => setMenuOpen((p) => !p)}>
           {menuOpen ? "✕" : "☰"}
         </button>
       </div>
 
-      {/* ================= MOBILE MENU ================= */}
+
       <div
         className={`md:hidden overflow-hidden transition-all duration-500
           ${menuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"}

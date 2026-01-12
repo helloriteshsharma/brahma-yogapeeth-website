@@ -11,7 +11,6 @@ function CourseDetails({ darkMode }) {
   );
   const [loading, setLoading] = useState(true);
 
-  // simulate loading for skeletons
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 500);
     return () => clearTimeout(timer);
@@ -32,7 +31,6 @@ function CourseDetails({ darkMode }) {
         }`}
       aria-label="Course Details Section"
     >
-      {/* Decorative blobs */}
       <div
         className={`absolute top-0 -left-20 w-72 h-72 rounded-full blur-3xl animate-pulse-slow
           ${darkMode ? "bg-purple-500/30" : "bg-purple-200/30"}`}
@@ -43,7 +41,6 @@ function CourseDetails({ darkMode }) {
       ></div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-16 space-y-10 relative z-10">
-        {/* TITLE */}
         <div>
           {loading ? (
             <div className="h-12 w-3/4 bg-gray-300 dark:bg-gray-700 rounded animate-pulse mb-2"></div>
@@ -62,7 +59,6 @@ function CourseDetails({ darkMode }) {
           )}
         </div>
 
-        {/* IMAGES */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[course.optionImage1, course.optionImage2, course.optionImage3].map(
             (img, i) =>
@@ -82,7 +78,6 @@ function CourseDetails({ darkMode }) {
           )}
         </div>
 
-        {/* OVERVIEW */}
         {course.longDescription && (
           <div>
             <h2 className="text-2xl font-bold mt-6 mb-2">
@@ -96,7 +91,6 @@ function CourseDetails({ darkMode }) {
           </div>
         )}
 
-        {/* INFO */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {course.category && <p><b>Category:</b> {course.category}</p>}
           {course.schedule && <p><b>Date:</b> {course.schedule}</p>}
@@ -104,7 +98,6 @@ function CourseDetails({ darkMode }) {
           {course.price && <p className="text-2xl font-bold text-orange-500">₹{course.price}</p>}
         </div>
 
-        {/* INSTRUCTOR */}
         {course.instructor && (
           <div
             className={`flex flex-col md:flex-row items-center md:items-start gap-6 p-6 rounded-2xl shadow-xl transition-transform duration-500 transform hover:scale-105 ${cardBg}`}
@@ -136,7 +129,6 @@ function CourseDetails({ darkMode }) {
           </div>
         )}
 
-        {/* ACCOMMODATION */}
         {course.accommodations?.length > 0 && (
           <div>
             <h2 className="text-2xl font-bold mb-4">
@@ -183,8 +175,6 @@ function CourseDetails({ darkMode }) {
           </div>
         )}
 
-        {/* ACTION BUTTONS */}
-      {/* ACTION BUTTONS */}
           <div className="flex flex-col sm:flex-row justify-between mt-6 gap-4">
             {/* Mobile: Enroll first, Back below */}
             <button

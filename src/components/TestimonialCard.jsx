@@ -6,7 +6,7 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
 
   const [showModal, setShowModal] = useState(false);
 
-  // On mount, check localStorage
+
   useEffect(() => {
     const saved = localStorage.getItem(storageKey);
     if (saved === "true") setShowModal(true);
@@ -24,7 +24,7 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
 
   const handleReadMore = () => {
     setShowModal(true);
-    localStorage.setItem(storageKey, "true"); // Persist modal open
+    localStorage.setItem(storageKey, "true"); 
   };
 
   const handleCloseModal = () => {
@@ -49,12 +49,12 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
           />
         </div>
 
-        {/* Content */}
         <div className="p-4 md:p-6 flex flex-col flex-grow text-center">
-          {/* Name */}
+    
+    
           <h2 className="text-lg md:text-xl font-bold mt-2">{testimonial.name}</h2>
 
-          {/* Rating */}
+        
           <div className="flex justify-center gap-1 mt-1 mb-2">
             {[...Array(5)].map((_, i) => (
               <FaStar
@@ -65,12 +65,13 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
             ))}
           </div>
 
-          {/* Feedback */}
+         
+         
           <p className={`text-sm md:text-base leading-snug flex-grow ${darkMode ? "text-gray-200" : "text-gray-800"}`}>
             {shortText}
           </p>
 
-          {/* Read More toggle */}
+       
           {isLong && (
             <button
               onClick={handleReadMore}
@@ -83,7 +84,7 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
         </div>
       </div>
 
-      {/* Modal */}
+   
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
           <div

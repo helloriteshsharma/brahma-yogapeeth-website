@@ -1,35 +1,24 @@
+import { API_BASE_URL } from "../config/env"; // ✅ import env variable
 import axios from "axios";
-// import API from "./axios";
 
-// ================= AXIOS INSTANCE =================
+// Create Axios instance using API_BASE_URL from env
 const api = axios.create({
-  baseURL: "http://localhost:8080/api/user",
+  baseURL: `${API_BASE_URL}/api/user`, // ✅ now uses env variable
   headers: {
     "Content-Type": "application/json",
   },
   timeout: 10000,
 });
 
+export const getAllCourses = async () => { const res = await api.get("/courses"); return res.data; };
 
+export const getGalleryImages = () => api.get("/gallery"); 
 
-// ================= GALLERY APIs =================
-export const getGalleryImages = () => api.get("/gallery");  // done
+export const getTestimonials = () => api.get("/testimonials");  
 
-// ================= TESTIMONIALS APIs =================
-export const getTestimonials = () => api.get("/testimonials");  // done
+export const sendEnquiry = (data) => api.post("/enquiries", data); 
 
-// ================= ENQUIRY API =================
-export const sendEnquiry = (data) => api.post("/enquiries", data); // done
-
-// export const createEnrollment = async (data) => {
-//   const res = await API_ADMIN.post("/enrollments", data);  //done
-//   return res.data;
-// };
-
-export const getAllCourses = async () => {  // done
-  const res = await api.get("/courses");
-  return res.data;
-};
+export const enrollCourse = async (payload) => { const res = await api.post("/enrollments", payload);  return res.data; };
 
 export default api;
 
@@ -37,12 +26,6 @@ export default api;
 
 
 
-//  * Create enrollment (USER)
-//  */
-export const enrollCourse = async (payload) => {
-  const res = await api.post("/enrollments", payload);  
-  return res.data;
-};
 
 
 

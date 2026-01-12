@@ -14,7 +14,6 @@ const Courses = ({ darkMode }) => {
 
   const navigate = useNavigate();
 
-  /* ---------------- LOAD COURSES ---------------- */
   useEffect(() => {
     const loadCourses = async () => {
       try {
@@ -31,7 +30,6 @@ const Courses = ({ darkMode }) => {
     loadCourses();
   }, []);
 
-  /* ---------------- PAGINATION ---------------- */
   const totalPages = Math.max(1, Math.ceil(courses.length / COURSES_PER_PAGE));
   const currentCourses = courses.slice(
     (currentPage - 1) * COURSES_PER_PAGE,
@@ -45,7 +43,6 @@ const Courses = ({ darkMode }) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [currentPage]);
 
-  /* ---------------- NAVIGATION ---------------- */
   const handleEnroll = (course) =>
     navigate("/enroll", { state: { course } });
 
@@ -71,7 +68,6 @@ const Courses = ({ darkMode }) => {
           ${darkMode ? "bg-pink-500/20" : "bg-pink-200/20"}`}
       />
 
-      {/* SAME CONTAINER AS HERO */}
       <div className="max-w-7xl mx-auto w-full px-6 md:px-16 pt-28 pb-28 relative z-10">
         {/* Heading */}
         <div className="text-center mb-14">
@@ -97,7 +93,6 @@ const Courses = ({ darkMode }) => {
           </p>
         </div>
 
-        {/* ================= FLEX COURSES ================= */}
         <div className="flex flex-wrap justify-center gap-8">
           {loading
             ? Array.from({ length: COURSES_PER_PAGE }).map((_, i) => (
@@ -119,7 +114,6 @@ const Courses = ({ darkMode }) => {
               ))}
         </div>
 
-        {/* ================= PAGINATION ================= */}
         {!loading && courses.length > COURSES_PER_PAGE && (
           <div className="flex justify-center items-center gap-4 mt-12">
             <button

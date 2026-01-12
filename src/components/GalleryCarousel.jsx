@@ -22,14 +22,12 @@ const GalleryCarousel = ({ darkMode = false }) => {
 
   const intervalRef = useRef(null);
 
-  /* ================= FETCH IMAGES ================= */
   useEffect(() => {
     getGalleryImages()
       .then((res) => setImages(Array.isArray(res.data) ? res.data : []))
       .catch((err) => console.error("Failed to fetch gallery images:", err));
   }, []);
 
-  /* ================= RESPONSIVE ================= */
   useEffect(() => {
     const update = () => {
       if (window.innerWidth < 640) setCardsPerView(1);
@@ -41,7 +39,6 @@ const GalleryCarousel = ({ darkMode = false }) => {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  /* ================= AUTO SLIDE ================= */
   useEffect(() => {
     if (images.length <= cardsPerView) return;
 
@@ -54,7 +51,6 @@ const GalleryCarousel = ({ darkMode = false }) => {
     return () => clearInterval(intervalRef.current);
   }, [images, cardsPerView]);
 
-  /* ================= NAVIGATION ================= */
   const prevSlide = useCallback(() => {
     setCurrentIndex((prev) =>
       prev === 0 ? images.length - cardsPerView : prev - 1
@@ -72,12 +68,10 @@ const GalleryCarousel = ({ darkMode = false }) => {
     setLightboxOpen(true);
   };
 
-  /* ================= CALCULATIONS ================= */
   const visibleWidth =
     cardsPerView * CARD_WIDTH + (cardsPerView - 1) * GAP;
   const translateX = currentIndex * (CARD_WIDTH + GAP);
 
-  /* ================= CARDS ================= */
   const cards = useMemo(
     () =>
       images.map((img, idx) => (
@@ -110,7 +104,6 @@ const GalleryCarousel = ({ darkMode = false }) => {
           : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
         }`}
     >
-      {/* Decorative blobs */}
       <div
         className={`absolute top-0 -left-20 w-72 h-72 rounded-full blur-3xl animate-pulse-slow
           ${darkMode ? "bg-purple-500/30" : "bg-purple-200/30"}`}
@@ -120,9 +113,8 @@ const GalleryCarousel = ({ darkMode = false }) => {
           ${darkMode ? "bg-pink-500/20" : "bg-pink-200/20"}`}
       />
 
-      {/* CONTAINER */}
       <div className="relative max-w-7xl mx-auto px-6 md:px-6 z-10">
-        {/* TITLE */}
+
         <h2 className="text-center font-bold mb-12 text-[clamp(1.6rem,3vw,2.5rem)]">
           Our{" "}
           <span className={darkMode ? "text-blue-400" : "text-blue-600"}>
@@ -130,7 +122,6 @@ const GalleryCarousel = ({ darkMode = false }) => {
           </span>
         </h2>
 
-        {/* CAROUSEL */}
         <div className="relative flex justify-center items-center">
           {/* LEFT */}
           <button
@@ -142,7 +133,6 @@ const GalleryCarousel = ({ darkMode = false }) => {
             <FaChevronLeft />
           </button>
 
-          {/* VIEWPORT */}
           <div className="overflow-hidden" style={{ width: visibleWidth }}>
             <div
               className="flex transition-transform duration-700 ease-in-out"
@@ -155,7 +145,6 @@ const GalleryCarousel = ({ darkMode = false }) => {
             </div>
           </div>
 
-          {/* RIGHT */}
           <button
             onClick={nextSlide}
             className={`hidden md:flex absolute right-0 md:-right-10 top-1/2 -translate-y-1/2
@@ -166,7 +155,6 @@ const GalleryCarousel = ({ darkMode = false }) => {
           </button>
         </div>
 
-        {/* Lightbox */}
         {lightboxOpen && (
           <Lightbox
             images={images}
