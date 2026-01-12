@@ -1,96 +1,149 @@
-import React, { useState, useEffect } from "react";
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  memo,
+  useCallback,
+} from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
 import MentorCard from "./MentorCard";
-import { mentors } from "../data/mentors"; // your mentor data
+import { mentors } from "../data/mentors";
 
-const CARD_WIDTH = 340; // same width as course card
+const CARD_WIDTH = 340;
 const GAP = 24;
-const VISIBLE_CARDS = 3;
+const AUTO_ROTATE_INTERVAL = 4000;
 
-const HeroMentorsCarousel = () => {
+const HeroMentorsCarousel = ({ darkMode }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const navigate = useNavigate();
+  const [cardsPerView, setCardsPerView] = useState(3);
 
-  const AUTO_ROTATE_INTERVAL = 4000;
+  const intervalRef = useRef(null);
 
+  /* ================= RESPONSIVE ================= */
   useEffect(() => {
-    if (mentors.length <= VISIBLE_CARDS) return;
+    const update = () => {
+      if (window.innerWidth < 640) setCardsPerView(1);
+      else if (window.innerWidth < 1024) setCardsPerView(2);
+      else setCardsPerView(3);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
-    const timer = setInterval(() => {
+  /* ================= AUTO SLIDE ================= */
+  useEffect(() => {
+    if (mentors.length <= cardsPerView) return;
+
+    intervalRef.current = setInterval(() => {
       setCurrentIndex((prev) =>
-        prev >= mentors.length - VISIBLE_CARDS ? 0 : prev + 1
+        prev >= mentors.length - cardsPerView ? 0 : prev + 1
       );
     }, AUTO_ROTATE_INTERVAL);
 
-    return () => clearInterval(timer);
-  }, []);
+    return () => clearInterval(intervalRef.current);
+  }, [cardsPerView]);
 
-  const prevSlide = () => {
+  /* ================= NAV ================= */
+  const prevSlide = useCallback(() => {
     setCurrentIndex((prev) =>
-      prev === 0 ? mentors.length - VISIBLE_CARDS : prev - 1
+      prev === 0 ? mentors.length - cardsPerView : prev - 1
     );
-  };
+  }, [cardsPerView]);
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentIndex((prev) =>
-      prev >= mentors.length - VISIBLE_CARDS ? 0 : prev + 1
+      prev >= mentors.length - cardsPerView ? 0 : prev + 1
     );
-  };
+  }, [cardsPerView]);
+
+  /* ================= CALCULATIONS ================= */
+  const visibleWidth =
+    cardsPerView * CARD_WIDTH + (cardsPerView - 1) * GAP;
+
+  const translateX = currentIndex * (CARD_WIDTH + GAP);
+
+  /* ================= CARDS ================= */
+  const cards = useMemo(
+    () =>
+      mentors.map((mentor) => (
+        <div
+          key={mentor.id}
+          style={{ width: CARD_WIDTH }}
+          className="flex-shrink-0"
+        >
+          <MentorCard mentor={mentor} darkMode={darkMode} />
+        </div>
+      )),
+    [darkMode]
+  );
 
   if (!mentors.length) return null;
 
   return (
-    <section className="w-full py-16 bg-gradient-to-r from-blue-50 via-white to-blue-100">
-      <div className="max-w-7xl mx-auto px-6 md:px-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
-          Our <span className="text-orange-500">Mentors</span>
+    <section
+      className={`relative overflow-hidden py-20 transition-colors duration-500
+        ${
+          darkMode
+            ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700"
+            : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
+        }`}
+    >
+      {/* Decorative blobs */}
+      <div
+        className={`absolute top-0 -left-20 w-72 h-72 rounded-full blur-3xl animate-pulse-slow
+          ${darkMode ? "bg-purple-500/30" : "bg-purple-200/30"}`}
+      />
+      <div
+        className={`absolute bottom-0 -right-24 w-96 h-96 rounded-full blur-3xl animate-pulse-slow
+          ${darkMode ? "bg-pink-500/20" : "bg-pink-200/20"}`}
+      />
+
+      {/* CONTAINER */}
+      <div className="relative max-w-7xl mx-auto px-6 md:px-16 z-10">
+        {/* TITLE */}
+        <h2 className="text-center font-bold mb-12 text-[clamp(1.6rem,3vw,2.5rem)]">
+          Our{" "}
+          <span className={darkMode ? "text-blue-400" : "text-blue-600"}>
+            Mentors
+          </span>
         </h2>
 
+        {/* CAROUSEL */}
         <div className="relative flex justify-center items-center">
-          {/* Left Arrow */}
+          {/* LEFT */}
           <button
             onClick={prevSlide}
-            className="absolute -left-10 top-1/2 -translate-y-1/2
-                       bg-white p-3 rounded-full
-                       shadow-md hover:shadow-lg transition z-20"
+            className={`hidden sm:flex absolute left-0 md:-left-10 top-1/2 -translate-y-1/2
+              p-3 rounded-full shadow-md z-20
+              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
           >
             <FaChevronLeft />
           </button>
 
-          {/* Carousel Viewport */}
+          {/* VIEWPORT */}
           <div
-            className="overflow-hidden px-6 py-4"
-            style={{
-              width: CARD_WIDTH * VISIBLE_CARDS + GAP * (VISIBLE_CARDS - 1) + 48,
-            }}
+            className="overflow-hidden"
+            style={{ width: visibleWidth }}
           >
             <div
-              className="flex items-stretch transition-transform duration-700 ease-in-out"
+              className="flex transition-transform duration-700 ease-in-out"
               style={{
-                transform: `translateX(-${currentIndex * (CARD_WIDTH + GAP)}px)`,
+                transform: `translateX(-${translateX}px)`,
+                gap: GAP,
               }}
             >
-              {mentors.map((mentor) => (
-                <div
-                  key={mentor.id}
-                  className="flex-shrink-0"
-                  style={{ width: CARD_WIDTH, marginRight: GAP }}
-                >
-                  <div className="h-full rounded-2xl bg-white overflow-hidden shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:ring-1 hover:ring-orange-200/60">
-                    <MentorCard mentor={mentor} />
-                  </div>
-                </div>
-              ))}
+              {cards}
             </div>
           </div>
 
-          {/* Right Arrow */}
+          {/* RIGHT */}
           <button
             onClick={nextSlide}
-            className="absolute -right-10 top-1/2 -translate-y-1/2
-                       bg-white p-3 rounded-full
-                       shadow-md hover:shadow-lg transition z-20"
+            className={`hidden sm:flex absolute right-0 md:-right-10 top-1/2 -translate-y-1/2
+              p-3 rounded-full shadow-md z-20
+              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
           >
             <FaChevronRight />
           </button>
@@ -100,4 +153,4 @@ const HeroMentorsCarousel = () => {
   );
 };
 
-export default HeroMentorsCarousel;
+export default memo(HeroMentorsCarousel);

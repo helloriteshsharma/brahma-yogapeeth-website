@@ -1,88 +1,77 @@
-import React, { useEffect } from "react";
+import { memo } from "react";
 
-export function CourseCard({ course, onClick }) {
-  // 🔹 Determine course image with fallback
-  const courseImage =
-    course.optionImage1 ||
-    course.optionImage2 ||
-    course.optionImage3 ||
-    course.imageUrl ||
-    "/placeholder.jpg";
-
-  // 🔹 DEBUG: log course, instructor, and images
-  useEffect(() => {
-    console.group(`CourseCard Debug - ${course?.title || "No Title"}`);
-    console.log("Course ID:", course?.id);
-    console.log("Title:", course?.title);
-    console.log("Short Description:", course?.shortDescription);
-    console.log("Price:", course?.price);
-    console.log("Rating:", course?.rating);
-
-    // Images
-    console.log("Option Image 1:", course?.optionImage1);
-    console.log("Option Image 2:", course?.optionImage2);
-    console.log("Option Image 3:", course?.optionImage3);
-    console.log("Main imageUrl:", course?.imageUrl);
-    console.log("Selected courseImage:", courseImage);
-
-    // Instructor
-    if (course?.instructor) {
-      console.log("Instructor Name:", course.instructor.name);
-      console.log("Instructor Role:", course.instructor.role);
-      console.log("Instructor Image:", course.instructor.imageUrl);
-    } else {
-      console.log("No instructor info available");
-    }
-    console.groupEnd();
-  }, [course, courseImage]);
-
+const CourseCard = ({ course, darkMode, onEnroll, onDetails }) => {
   return (
     <div
-      onClick={onClick}
-      className="cursor-pointer rounded-xl bg-white shadow-sm hover:shadow-md transition-transform transform hover:-translate-y-1 overflow-hidden w-full sm:w-72"
+      className={`border rounded-2xl shadow-lg transition-all flex flex-col
+        h-[520px] w-full max-w-[340px]
+        ${
+          darkMode
+            ? "border-indigo-400 bg-gray-800 text-gray-200"
+            : "border-orange-400 bg-white text-gray-900"
+        }
+        hover:scale-105 hover:shadow-2xl`}
     >
-      {/* Course Image */}
-      <div className="w-full h-36 overflow-hidden rounded-t-xl">
+      {/* IMAGE */}
+      <div className="h-56 w-full overflow-hidden rounded-t-2xl">
         <img
-          src={courseImage}
+          src={course.imageUrl}
           alt={course.title}
-          className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-500"
         />
       </div>
 
-      {/* Course Details */}
-      <div className="p-3 flex flex-col gap-1">
-        <h3
-          className="text-lg font-semibold text-gray-800 truncate"
-          title={course.title}
-        >
+      {/* CONTENT */}
+      <div className="p-4 md:p-5 flex flex-col flex-grow">
+        {/* TITLE */}
+        <h3 className="text-lg md:text-xl font-bold line-clamp-2">
           {course.title}
         </h3>
+
+        {/* CATEGORY */}
         <p
-          className="text-gray-600 text-sm line-clamp-2"
-          title={course.shortDescription}
+          className={`mt-1 text-sm ${
+            darkMode ? "text-gray-300" : "text-gray-600"
+          }`}
         >
-          {course.shortDescription}
+          {course.category || "Yoga Course"}
         </p>
 
-        <div className="flex justify-between items-center mt-2">
-          <span className="font-semibold text-orange-500 text-base">
+        {/* DESCRIPTION */}
+        <p
+          className={`mt-2 text-sm line-clamp-3 ${
+            darkMode ? "text-gray-300" : "text-gray-600"
+          }`}
+        >
+          {course.longDescription}
+        </p>
+
+        {/* PRICE & RATING */}
+        <div className="flex justify-between items-center mt-4">
+          <span className="font-bold text-orange-500 text-lg">
             ₹{course.price}
           </span>
-          <span className="text-sm text-gray-500 flex items-center gap-1">
-            ⭐ {course.rating || "-"}
-          </span>
+          <span className="text-sm font-medium">⭐ {course.rating}</span>
         </div>
 
-        {/* Instructor */}
-        {course.instructor?.name && (
-          <p className="text-gray-700 text-xs mt-1 truncate">
-            Instructor: <span className="font-medium">{course.instructor.name}</span>
-          </p>
-        )}
+        {/* BUTTONS (FIXED BOTTOM) */}
+        <div className="mt-auto pt-5 flex gap-2">
+          <button
+            onClick={() => onEnroll(course)}
+            className="flex-1 py-2 rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition"
+          >
+            Enroll
+          </button>
+          <button
+            onClick={() => onDetails(course)}
+            className="flex-1 py-2 rounded-lg text-white bg-green-600 hover:bg-green-700 transition"
+          >
+            Details
+          </button>
+        </div>
       </div>
     </div>
   );
-}
+};
 
-export default CourseCard;
+export default memo(CourseCard);

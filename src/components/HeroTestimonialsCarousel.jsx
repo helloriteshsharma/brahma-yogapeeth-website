@@ -1,179 +1,245 @@
-import React, { useState, useEffect } from "react";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  memo,
+  useCallback,
+} from "react";
+import { FaChevronLeft, FaChevronRight, FaStar } from "react-icons/fa";
 import { getTestimonials } from "../api/api";
 
 const CARD_WIDTH = 340;
+const CARD_HEIGHT = 520;
 const GAP = 24;
-const VISIBLE_CARDS = 3;
 const AUTO_ROTATE_INTERVAL = 4000;
-const TEXT_LIMIT = 150;
+const STORAGE_KEY = "testimonialModal";
 
-const HeroTestimonialsCarousel = () => {
+const HeroTestimonialsCarousel = ({ darkMode }) => {
   const [testimonials, setTestimonials] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [expandedCards, setExpandedCards] = useState({});
-  const [loading, setLoading] = useState(true);
+  const [cardsPerView, setCardsPerView] = useState(3);
+  const [modalTestimonial, setModalTestimonial] = useState(null);
 
-  // ================= FETCH TESTIMONIALS =================
+  const intervalRef = useRef(null);
+
+  /* ================= FETCH ================= */
   useEffect(() => {
-    let mounted = true;
-
-    const fetchTestimonials = async () => {
-      setLoading(true);
-      try {
-        const res = await getTestimonials();
-        if (!mounted) return;
-
-        const data = Array.isArray(res.data) ? res.data : [];
-        setTestimonials(data);
-      } catch (error) {
-        console.error("Failed to load testimonials:", error);
-        mounted && setTestimonials([]);
-      } finally {
-        mounted && setLoading(false);
-      }
-    };
-
-    fetchTestimonials();
-    return () => (mounted = false);
+    getTestimonials()
+      .then((res) => setTestimonials(res.data || []))
+      .catch(console.error);
   }, []);
 
-  // ================= AUTO SLIDE =================
+  /* ================= RESPONSIVE ================= */
   useEffect(() => {
-    if (testimonials.length <= VISIBLE_CARDS) return;
+    const update = () => {
+      if (window.innerWidth < 640) setCardsPerView(1);
+      else if (window.innerWidth < 1024) setCardsPerView(2);
+      else setCardsPerView(3);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
-    const timer = setInterval(() => {
+  /* ================= AUTO SLIDE ================= */
+  useEffect(() => {
+    if (testimonials.length <= cardsPerView || modalTestimonial) return;
+
+    intervalRef.current = setInterval(() => {
       setCurrentIndex((prev) =>
-        prev >= testimonials.length - VISIBLE_CARDS ? 0 : prev + 1
+        prev >= testimonials.length - cardsPerView ? 0 : prev + 1
       );
     }, AUTO_ROTATE_INTERVAL);
 
-    return () => clearInterval(timer);
-  }, [testimonials]);
+    return () => clearInterval(intervalRef.current);
+  }, [testimonials, cardsPerView, modalTestimonial]);
 
-  // ================= CONTROLS =================
-  const prevSlide = () => {
+  /* ================= NAV ================= */
+  const prevSlide = useCallback(() => {
     setCurrentIndex((prev) =>
-      prev === 0 ? testimonials.length - VISIBLE_CARDS : prev - 1
+      prev === 0 ? testimonials.length - cardsPerView : prev - 1
     );
-  };
+  }, [testimonials.length, cardsPerView]);
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentIndex((prev) =>
-      prev >= testimonials.length - VISIBLE_CARDS ? 0 : prev + 1
+      prev >= testimonials.length - cardsPerView ? 0 : prev + 1
     );
-  };
+  }, [testimonials.length, cardsPerView]);
 
-  const toggleExpand = (id) => {
-    setExpandedCards((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
+  /* ================= MODAL ================= */
+  const handleReadMore = useCallback((t) => {
+    setModalTestimonial(t);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(t));
+    document.body.style.overflow = "hidden";
+  }, []);
 
-  if (loading || !testimonials.length) return null;
+  const handleCloseModal = useCallback(() => {
+    setModalTestimonial(null);
+    localStorage.removeItem(STORAGE_KEY);
+    document.body.style.overflow = "auto";
+  }, []);
+
+  /* ================= CALCULATIONS ================= */
+  const visibleWidth =
+    cardsPerView * CARD_WIDTH + (cardsPerView - 1) * GAP;
+
+  const translateX = currentIndex * (CARD_WIDTH + GAP);
+
+  /* ================= CARDS ================= */
+  const cards = useMemo(
+    () =>
+      testimonials.map((t) => {
+        const short =
+          t.feedback.split(" ").length > 30
+            ? t.feedback.split(" ").slice(0, 30).join(" ") + "..."
+            : t.feedback;
+
+        return (
+          <div
+            key={t.id}
+            style={{ width: CARD_WIDTH, height: CARD_HEIGHT }}
+            className="flex-shrink-0"
+          >
+            <div
+              className={`h-full p-6 rounded-2xl shadow-lg text-center flex flex-col justify-between
+                transition-transform hover:scale-105
+                ${
+                  darkMode
+                    ? "bg-gray-800 text-gray-200 border border-indigo-400"
+                    : "bg-white text-gray-900 border border-orange-400"
+                }`}
+            >
+              <img
+                src={t.photoUrl}
+                alt={t.name}
+                className="w-40 h-40 mx-auto rounded-full object-cover border-2 border-orange-400 dark:border-indigo-400"
+              />
+
+              <div>
+                <h3 className="text-lg font-semibold mt-4">{t.name}</h3>
+
+                <div className="flex justify-center gap-1 my-3">
+                  {[...Array(5)].map((_, i) => (
+                    <FaStar
+                      key={i}
+                      size={14}
+                      className={
+                        i < t.rating ? "text-yellow-400" : "text-gray-300"
+                      }
+                    />
+                  ))}
+                </div>
+
+                <p className="text-lg">{short}</p>
+
+                {short !== t.feedback && (
+                  <button
+                    onClick={() => handleReadMore(t)}
+                    className={`mt-3 font-medium hover:underline
+                      ${
+                        darkMode
+                          ? "text-indigo-400"
+                          : "text-orange-500"
+                      }`}
+                  >
+                    Read More →
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      }),
+    [testimonials, darkMode, handleReadMore]
+  );
+
+  if (!testimonials.length) return null;
 
   return (
-    <section className="w-full py-16 bg-gradient-to-r from-blue-50 via-white to-blue-100">
-      <div className="max-w-7xl mx-auto px-6 md:px-16">
-        {/* ================= TITLE ================= */}
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
-          What Our <span className="text-blue-600">Students Say</span>
+    <section
+      className={`relative overflow-hidden py-20
+        ${
+          darkMode
+            ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700"
+            : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
+        }`}
+    >
+      {/* 🔥 SAME CONTAINER AS HERO */}
+      <div className="max-w-7xl mx-auto px-6 md:px-16 relative">
+        <h2 className="text-center font-bold mb-12 text-[clamp(1.6rem,3vw,2.5rem)]">
+          What Our{" "}
+          <span className={darkMode ? "text-blue-400" : "text-blue-600"}>
+            Students Say
+          </span>
         </h2>
 
-        <div className="relative flex justify-center items-start">
-          {/* ================= LEFT ARROW ================= */}
+        {/* CAROUSEL */}
+        <div className="relative flex justify-center items-center">
+          {/* LEFT */}
           <button
             onClick={prevSlide}
-            className="absolute -left-10 top-1/2 -translate-y-1/2
-              bg-white p-3 rounded-full
-              shadow-md hover:shadow-lg transition z-20"
+            className={`hidden sm:flex absolute left-0 md:-left-10 top-1/2 -translate-y-1/2
+              p-3 rounded-full shadow-md transition z-20
+              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
           >
             <FaChevronLeft />
           </button>
 
-          {/* ================= VIEWPORT ================= */}
+          {/* VIEWPORT */}
           <div
-            className="overflow-hidden px-6 py-4"
-            style={{
-              width:
-                CARD_WIDTH * VISIBLE_CARDS +
-                GAP * (VISIBLE_CARDS - 1) +
-                48,
-            }}
+            className="overflow-hidden"
+            style={{ width: visibleWidth }}
           >
             <div
-              className="flex items-start transition-transform duration-700 ease-in-out"
+              className="flex transition-transform duration-700 ease-in-out"
               style={{
-                transform: `translateX(-${
-                  currentIndex * (CARD_WIDTH + GAP)
-                }px)`,
+                transform: `translateX(-${translateX}px)`,
+                gap: GAP,
               }}
             >
-              {testimonials.map((t) => {
-                const isExpanded = expandedCards[t.id];
-                const text =
-                  !isExpanded && t.feedback.length > TEXT_LIMIT
-                    ? t.feedback.slice(0, TEXT_LIMIT) + "..."
-                    : t.feedback;
-
-                return (
-                  <div
-                    key={t.id}
-                    className="flex-shrink-0"
-                    style={{ width: CARD_WIDTH, marginRight: GAP }}
-                  >
-                    <div
-                      className="rounded-2xl bg-white
-                        overflow-hidden shadow-md p-6
-                        transition-all duration-300
-                        hover:-translate-y-2 hover:shadow-2xl
-                        hover:ring-2 hover:ring-blue-400/50"
-                    >
-                      <div className="flex flex-col items-center text-center">
-                        <img
-                          src={t.photoUrl}
-                          alt={t.name}
-                          className="w-28 h-28 md:w-32 md:h-32 rounded-full
-                            object-cover mb-4 border-4 border-white/70"
-                        />
-
-                        <h3 className="text-xl md:text-2xl font-bold mb-2 text-gray-900">
-                          {t.name}
-                        </h3>
-
-                        <p className="text-gray-700 text-sm md:text-base leading-relaxed">
-                          {text}{" "}
-                          {t.feedback.length > TEXT_LIMIT && (
-                            <span
-                              onClick={() => toggleExpand(t.id)}
-                              className="text-blue-600 cursor-pointer ml-1 font-medium"
-                            >
-                              {isExpanded ? "Read Less" : "Read More"}
-                            </span>
-                          )}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+              {cards}
             </div>
           </div>
 
-          {/* ================= RIGHT ARROW ================= */}
+          {/* RIGHT */}
           <button
             onClick={nextSlide}
-            className="absolute -right-10 top-1/2 -translate-y-1/2
-              bg-white p-3 rounded-full
-              shadow-md hover:shadow-lg transition z-20"
+            className={`hidden sm:flex absolute right-0 translate-x-10 z-10 p-3 rounded-full
+              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
           >
             <FaChevronRight />
           </button>
         </div>
       </div>
+
+      {/* MODAL */}
+      {modalTestimonial && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center">
+          <div className="bg-white dark:bg-gray-800 max-w-md w-full p-6 rounded-2xl mx-4">
+            <h3 className="text-xl font-bold mb-4">
+              {modalTestimonial.name}'s Feedback
+            </h3>
+            <p className="mb-6">{modalTestimonial.feedback}</p>
+            <div className="text-right">
+              <button
+                onClick={handleCloseModal}
+                className={`px-6 py-2 rounded-xl
+                  ${
+                    darkMode
+                      ? "bg-indigo-400 text-gray-900"
+                      : "bg-orange-500 text-white"
+                  }`}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
 
-export default HeroTestimonialsCarousel;
+export default memo(HeroTestimonialsCarousel);

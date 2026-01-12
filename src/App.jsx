@@ -1,9 +1,7 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
-
-
-
+// Components
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -23,60 +21,78 @@ import EnrollPage from "./pages/EnrollPage";
 import CourseDetails from "./components/CourseDetails";
 
 function App() {
+  const [darkMode, setDarkMode] = useState(false);
+
+  // Initialize dark mode from system preference
+  useEffect(() => {
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setDarkMode(prefersDark);
+    if (prefersDark) document.documentElement.classList.add("dark");
+  }, []);
+
+  // Update document class whenever darkMode changes
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
+
   return (
-   
-      <div className="relative min-h-screen flex flex-col">
-        {/* Scroll to top on route change */}
-        <ScrollToTop />
+    <div className={`${darkMode ? "bg-gray-900 text-gray-100" : "bg-white text-gray-900"} transition-colors duration-500`}>
+      {/* Scroll to top on route change */}
+      <ScrollToTop />
 
-        {/* Navbar */}
-        <Navbar />
+      {/* Navbar with dark mode control */}
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
 
-        {/* Main Content */}
-        <main className="flex-1">
-          <Routes>
-            {/* Home */}
-            <Route path="/" element={<Home />} />
+      {/* Main Content */}
+      <main className="">
+        <Routes>
+          {/* Home */}
+          <Route path="/" element={<Home darkMode={darkMode} />} />
 
-            {/* About & Mentors */}
-            <Route path="/about" element={<About />} />
-            <Route path="/about/mentors" element={<Mentors />} />
-            <Route path="/about/mentors/:id" element={<MentorDetails />} />
-            <Route path="/about-acharya" element={<AboutAcharyaPage />} />
+          {/* About & Mentors */}
+          <Route path="/about" element={<About darkMode={darkMode} />} />
+          <Route path="/about/mentors" element={<Mentors darkMode={darkMode} />} />
+          <Route path="/about/mentors/:id" element={<MentorDetails darkMode={darkMode} />} />
+          <Route path="/about-acharya" element={<AboutAcharyaPage darkMode={darkMode} />} />
 
-            {/* Courses */}
-            <Route path="/classes" element={<Classes />} />
-            <Route path="/courseDetails" element={<CourseDetails />} />
-            <Route path="/enroll" element={<EnrollPage />} />
+           {/* Courses */}
+               
+          {/* Courses */}
+          <Route path="/classes" element={<Classes darkMode={darkMode} />} />
+          <Route path="/courseDetails" element={<CourseDetails darkMode={darkMode} />} />
+        
 
-            {/* Blog & Gallery */}
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/gallery" element={<Gallery />} />
+          <Route path="/enroll" element={<EnrollPage darkMode={darkMode} />} />
 
-            {/* Contact */}
-            <Route path="/contact" element={<Contact />} />
+          {/* Blog & Gallery */}
+          <Route path="/blog" element={<Blog darkMode={darkMode} />} />
+          <Route path="/gallery" element={<Gallery darkMode={darkMode} />} />
 
-            {/* <Route path="/paypal-payment" element={<PayPalPayment />} /> */}
+          {/* Contact */}
+          <Route path="/contact" element={<Contact darkMode={darkMode} />} />
 
-            {/* 404 Page */}
-            <Route
-              path="*"
-              element={
-                <div className="text-center mt-20 text-2xl font-semibold text-red-600">
-                  404 - Page Not Found
-                </div>
-              }
-            />
-          </Routes>
+          {/* 404 Page */}
+          <Route
+            path="*"
+            element={
+              <div className="text-center mt-20 text-2xl font-semibold text-red-600 dark:text-red-400">
+                404 - Page Not Found
+              </div>
+            }
+          />
+        </Routes>
 
-          {/* Social Floating Buttons (WhatsApp & Instagram) */}
-          <SocialFloating />
-        </main>
+        {/* Social Floating Buttons (WhatsApp & Instagram) */}
+        <SocialFloating darkMode={darkMode} />
+      </main>
 
-        {/* Footer */}
-        <Footer />
-      </div>
- 
+      {/* Footer */}
+      <Footer darkMode={darkMode} />
+    </div>
   );
 }
 

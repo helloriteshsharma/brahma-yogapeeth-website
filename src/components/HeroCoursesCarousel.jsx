@@ -1,191 +1,150 @@
-import React, { useState, useEffect, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useEffect, useCallback, useMemo, useRef, memo } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import CourseCard from "./CourseCard"; // your course card component
 import { fetchAndMapCourses } from "../utils/mapCourses";
 import Loader from "./Loader";
 
 const CARD_WIDTH = 340;
 const GAP = 24;
-const VISIBLE_CARDS = 3;
 const AUTO_ROTATE_INTERVAL = 4000;
 
-const HeroCoursesCarousel = () => {
+const HeroCoursesCarousel = ({ darkMode }) => {
   const [courses, setCourses] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+  const [cardsPerView, setCardsPerView] = useState(3);
+  const intervalRef = useRef(null);
 
   /* ================= FETCH COURSES ================= */
   useEffect(() => {
-    const loadCourses = async () => {
-      setLoading(true);
-      const data = await fetchAndMapCourses();
-      setCourses(data || []);
-      setLoading(false);
-    };
-    loadCourses();
+    fetchAndMapCourses()
+      .then((res) => setCourses(res))
+      .catch(console.error);
   }, []);
 
-  /* ================= SHOW ONLY VISIBLE COURSES ================= */
-  const visibleCourses = useMemo(() => {
-    return courses.filter((course) => course.isVisible === true);
-  }, [courses]);
-
-  /* ================= AUTO ROTATE ================= */
+  /* ================= RESPONSIVE ================= */
   useEffect(() => {
-    if (visibleCourses.length <= VISIBLE_CARDS) return;
+    const updateCardsPerView = () => {
+      if (window.innerWidth < 640) setCardsPerView(1);
+      else if (window.innerWidth < 1024) setCardsPerView(2);
+      else setCardsPerView(3);
+    };
 
-    const timer = setInterval(() => {
+    updateCardsPerView();
+    window.addEventListener("resize", updateCardsPerView);
+    return () => window.removeEventListener("resize", updateCardsPerView);
+  }, []);
+
+  /* ================= AUTO SLIDE ================= */
+  useEffect(() => {
+    if (courses.length <= cardsPerView) return;
+
+    intervalRef.current = setInterval(() => {
       setCurrentIndex((prev) =>
-        prev >= visibleCourses.length - VISIBLE_CARDS ? 0 : prev + 1
+        prev >= courses.length - cardsPerView ? 0 : prev + 1
       );
     }, AUTO_ROTATE_INTERVAL);
 
-    return () => clearInterval(timer);
-  }, [visibleCourses]);
+    return () => clearInterval(intervalRef.current);
+  }, [courses, cardsPerView]);
 
-  const prevSlide = () => {
+  /* ================= NAVIGATION ================= */
+  const prevSlide = useCallback(() => {
     setCurrentIndex((prev) =>
-      prev === 0
-        ? Math.max(visibleCourses.length - VISIBLE_CARDS, 0)
-        : prev - 1
+      prev === 0 ? Math.max(courses.length - cardsPerView, 0) : prev - 1
     );
-  };
+  }, [courses.length, cardsPerView]);
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentIndex((prev) =>
-      prev >= visibleCourses.length - VISIBLE_CARDS ? 0 : prev + 1
+      prev >= courses.length - cardsPerView ? 0 : prev + 1
     );
-  };
+  }, [courses.length, cardsPerView]);
 
-  const handleEnrollClick = (course) =>
-    navigate("/enroll", { state: { course } });
+  /* ================= CALCULATIONS ================= */
+  const visibleWidth = courses.length
+    ? Math.min(cardsPerView, courses.length) * CARD_WIDTH +
+      (Math.min(cardsPerView, courses.length) - 1) * GAP
+    : 0;
 
-  const handleMoreDetails = (course) =>
-    navigate("/courseDetails", { state: { course } });
+  const translateX = Math.min(currentIndex, courses.length - cardsPerView) * (CARD_WIDTH + GAP);
 
-  /* ================= STATES ================= */
-  if (loading) {
-    return (
-      <div className="flex justify-center py-20">
-        <Loader />
-      </div>
-    );
-  }
+  /* ================= CARDS ================= */
+  const cards = useMemo(
+    () =>
+      courses.map((course) => (
+        <div key={course.id} style={{ width: CARD_WIDTH }} className="flex-shrink-0">
+          <CourseCard course={course} darkMode={darkMode} />
+        </div>
+      )),
+    [courses, darkMode]
+  );
 
-  if (!visibleCourses.length) return null;
+  if (!courses.length) return <Loader />;
 
   return (
-    <section className="w-full py-16 bg-gradient-to-r from-blue-50 via-white to-blue-100">
-      <div className="max-w-7xl mx-auto px-6 md:px-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          Our <span className="text-blue-600">Yoga Courses</span>
+    <section
+      className={`relative overflow-hidden py-16 transition-colors duration-500
+        ${darkMode
+          ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700"
+          : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
+        }`}
+    >
+      {/* Decorative blobs */}
+      <div
+        className={`absolute top-0 -left-20 w-72 h-72 rounded-full blur-3xl animate-pulse-slow
+          ${darkMode ? "bg-purple-500/30" : "bg-purple-200/30"}`}
+      />
+      <div
+        className={`absolute bottom-0 -right-24 w-96 h-96 rounded-full blur-3xl animate-pulse-slow
+          ${darkMode ? "bg-pink-500/20" : "bg-pink-200/20"}`}
+      />
+
+      {/* Carousel container */}
+      <div className="relative max-w-7xl mx-auto px-6 md:px-16 z-10">
+        <h2 className="text-center font-bold mb-12 text-[clamp(1.6rem,3vw,2.5rem)]">
+          Our{" "}
+          <span className={darkMode ? "text-blue-400" : "text-blue-600"}>
+            Courses
+          </span>
         </h2>
 
         <div className="relative flex justify-center items-center">
           {/* LEFT ARROW */}
-          {visibleCourses.length > VISIBLE_CARDS && (
-            <button
-              onClick={prevSlide}
-              className="absolute -left-10 top-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow"
-            >
-              <FaChevronLeft />
-            </button>
-          )}
+          <button
+            onClick={prevSlide}
+            className={`hidden sm:flex absolute left-0 md:-left-10 top-1/2 -translate-y-1/2
+              p-3 rounded-full shadow-md z-20
+              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
+          >
+            <FaChevronLeft />
+          </button>
 
           {/* VIEWPORT */}
-          <div
-            className="overflow-hidden px-6 py-4"
-            style={{
-              width:
-                CARD_WIDTH * VISIBLE_CARDS +
-                GAP * (VISIBLE_CARDS - 1) +
-                48,
-            }}
-          >
+          <div className="overflow-hidden" style={{ width: visibleWidth }}>
             <div
               className="flex transition-transform duration-700 ease-in-out"
               style={{
-                transform: `translateX(-${
-                  currentIndex * (CARD_WIDTH + GAP)
-                }px)`,
+                transform: `translateX(-${translateX}px)`,
+                gap: GAP,
               }}
             >
-              {visibleCourses.map((course) => (
-                <div
-                  key={course.id}
-                  className="flex-shrink-0"
-                  style={{ width: CARD_WIDTH, marginRight: GAP }}
-                >
-                  <div className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col hover:scale-105 transition h-full">
-                    {/* IMAGE */}
-                    <div className="h-64 overflow-hidden">
-                      <img
-                        src={course.imageUrl}
-                        alt={course.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-
-                    {/* CONTENT */}
-                    <div className="p-6 flex flex-col flex-1">
-                      <h3 className="text-2xl font-semibold">
-                        {course.title}
-                      </h3>
-
-                      <p className="text-gray-700 mt-2 line-clamp-3">
-                        {course.longDescription}
-                      </p>
-
-                      <p className="text-gray-600 mt-1">
-                        {course.instructorRole}
-                      </p>
-                      <p className="font-medium">
-                        {course.instructorName}
-                      </p>
-
-                      <div className="flex justify-between mt-3">
-                        <span className="font-bold text-orange-500">
-                          ₹{course.price}
-                        </span>
-                        <span className="text-sm">⭐ {course.rating}</span>
-                      </div>
-
-                      {/* ACTIONS */}
-                      <div className="flex gap-2 mt-4">
-                        <button
-                          onClick={() => handleEnrollClick(course)}
-                          className="flex-1 py-2 rounded text-white bg-blue-600 hover:bg-blue-700"
-                        >
-                          Enroll
-                        </button>
-                        <button
-                          onClick={() => handleMoreDetails(course)}
-                          className="flex-1 py-2 rounded text-white bg-green-600 hover:bg-green-700"
-                        >
-                          More Details
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
+              {cards}
             </div>
           </div>
 
           {/* RIGHT ARROW */}
-          {visibleCourses.length > VISIBLE_CARDS && (
-            <button
-              onClick={nextSlide}
-              className="absolute -right-10 top-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow"
-            >
-              <FaChevronRight />
-            </button>
-          )}
+          <button
+            onClick={nextSlide}
+            className={`hidden sm:flex absolute right-0 md:-right-10 top-1/2 -translate-y-1/2
+              p-3 rounded-full shadow-md z-20
+              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
+          >
+            <FaChevronRight />
+          </button>
         </div>
       </div>
     </section>
   );
 };
 
-export default HeroCoursesCarousel;
+export default memo(HeroCoursesCarousel);
