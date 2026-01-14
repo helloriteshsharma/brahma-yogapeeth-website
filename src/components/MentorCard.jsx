@@ -38,6 +38,3 @@ const MentorCard = ({ mentor, darkMode }) => {
 };
 
 export default memo(MentorCard);
-
-
-// DONE

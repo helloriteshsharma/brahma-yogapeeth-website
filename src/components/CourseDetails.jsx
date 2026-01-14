@@ -176,7 +176,7 @@ function CourseDetails({ darkMode }) {
         )}
 
           <div className="flex flex-col sm:flex-row justify-between mt-6 gap-4">
-         
+            {/* Mobile: Enroll first, Back below */}
             <button
               onClick={() => navigate("/enroll", { state: { course, selectedAccommodation } })}
               className={`px-10 py-4 rounded-xl text-white text-lg font-semibold transition-transform transform hover:scale-105
@@ -204,6 +204,3 @@ function CourseDetails({ darkMode }) {
 }
 
 export default CourseDetails;
-
-
-// DONE

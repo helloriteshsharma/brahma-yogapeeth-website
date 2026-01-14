@@ -12,5 +12,3 @@ const ContactPage = ({ darkMode }) => {
 };
 
 export default ContactPage;
-
-// DONE

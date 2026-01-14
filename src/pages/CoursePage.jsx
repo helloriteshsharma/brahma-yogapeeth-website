@@ -10,5 +10,3 @@ const CoursePage = ({ darkMode }) => {
 };
 
 export default CoursePage;
-
-// DONE

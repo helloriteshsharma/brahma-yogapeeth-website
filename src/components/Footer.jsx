@@ -132,6 +132,3 @@ const Footer = ({ darkMode }) => {
 };
 
 export default memo(Footer);
-
-
-// DONE

@@ -153,6 +153,3 @@ const Courses = ({ darkMode }) => {
 };
 
 export default memo(Courses);
-
-
-// DONE

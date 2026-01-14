@@ -132,6 +132,3 @@ const MentorsPage = ({ darkMode }) => {
 };
 
 export default MentorsPage;
-
-
-// DONE

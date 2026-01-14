@@ -381,6 +381,3 @@ const EnrollPage = ({ darkMode }) => {
 };
 
 export default EnrollPage;
-
-
-// DONE

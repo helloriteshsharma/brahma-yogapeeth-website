@@ -16,5 +16,3 @@ const GalleryPage = ({ darkMode }) => {
 };
 
 export default GalleryPage;
-
-// DONE

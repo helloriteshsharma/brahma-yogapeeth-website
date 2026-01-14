@@ -69,6 +69,3 @@ const CourseCard = ({ course, darkMode, onEnroll, onDetails }) => {
 };
 
 export default memo(CourseCard);
-
-
-// Complete

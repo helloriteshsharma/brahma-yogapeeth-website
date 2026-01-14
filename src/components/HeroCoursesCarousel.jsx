@@ -137,5 +137,3 @@ const HeroCoursesCarousel = ({ darkMode }) => {
 };
 
 export default memo(HeroCoursesCarousel);
-
-// DONE

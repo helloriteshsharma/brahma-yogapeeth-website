@@ -89,6 +89,3 @@ const MentorDetails = ({ darkMode }) => {
 };
 
 export default MentorDetails;
-
-
-// DONE

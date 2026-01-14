@@ -105,5 +105,3 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
 };
 
 export default Lightbox;
-
-// DONE
