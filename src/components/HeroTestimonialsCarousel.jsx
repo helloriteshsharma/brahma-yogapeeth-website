@@ -1,33 +1,19 @@
-import React, {
-  useState,
-  useEffect,
-  useMemo,
-  useRef,
-  memo,
-  useCallback,
-} from "react";
+import React, { useState, useEffect, useMemo, useRef, memo, useCallback } from "react";
 import { FaChevronLeft, FaChevronRight, FaStar } from "react-icons/fa";
 import { getTestimonials } from "../api/api";
 
-const CARD_WIDTH_DESKTOP = 340;
-const CARD_WIDTH_TABLET = 280;
-const CARD_WIDTH_MOBILE = 220;
-
-const CARD_HEIGHT_DESKTOP = 520;
-const CARD_HEIGHT_TABLET = 460;
-const CARD_HEIGHT_MOBILE = 400;
-
-const GAP = 24;
+const GAP = 16;
 const AUTO_ROTATE_INTERVAL = 4000;
 const STORAGE_KEY = "testimonialModal";
+const MAX_WORDS = 24;
 
 const HeroTestimonialsCarousel = ({ darkMode }) => {
   const [testimonials, setTestimonials] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(3);
-  const [cardWidth, setCardWidth] = useState(CARD_WIDTH_DESKTOP);
-  const [cardHeight, setCardHeight] = useState(CARD_HEIGHT_DESKTOP);
+  const [cardWidth, setCardWidth] = useState(340);
+  const [cardHeight, setCardHeight] = useState(520);
   const [modalTestimonial, setModalTestimonial] = useState(null);
 
   const intervalRef = useRef(null);
@@ -40,22 +26,26 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
       .finally(() => setLoading(false));
   }, []);
 
-  // Responsive adjustments
+  // Responsive card width & cards per view
   useEffect(() => {
     const update = () => {
       const width = window.innerWidth;
-      if (width < 640) {
+      if (width < 480) {
         setCardsPerView(1);
-        setCardWidth(CARD_WIDTH_MOBILE);
-        setCardHeight(CARD_HEIGHT_MOBILE);
+        setCardWidth(width - 32); // padding
+        setCardHeight(400);
+      } else if (width < 768) {
+        setCardsPerView(1);
+        setCardWidth(width - 64);
+        setCardHeight(420);
       } else if (width < 1024) {
         setCardsPerView(2);
-        setCardWidth(CARD_WIDTH_TABLET);
-        setCardHeight(CARD_HEIGHT_TABLET);
+        setCardWidth(300);
+        setCardHeight(460);
       } else {
         setCardsPerView(3);
-        setCardWidth(CARD_WIDTH_DESKTOP);
-        setCardHeight(CARD_HEIGHT_DESKTOP);
+        setCardWidth(340);
+        setCardHeight(520);
       }
     };
     update();
@@ -100,15 +90,16 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
     document.body.style.overflow = "auto";
   }, []);
 
-  const visibleWidth = cardsPerView * cardWidth + (cardsPerView - 1) * GAP;
   const translateX = currentIndex * (cardWidth + GAP);
+  const visibleWidth = cardsPerView * cardWidth + (cardsPerView - 1) * GAP;
 
   const cards = useMemo(
     () =>
       testimonials.map((t) => {
+        const words = t.feedback.split(" ");
         const short =
-          t.feedback.split(" ").length > 30
-            ? t.feedback.split(" ").slice(0, 30).join(" ") + "..."
+          words.length > MAX_WORDS
+            ? words.slice(0, MAX_WORDS).join(" ") + "..."
             : t.feedback;
 
         return (
@@ -128,22 +119,15 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
               <img
                 src={t.photoUrl}
                 alt={t.name}
-                className={`mx-auto rounded-full object-cover border-2 ${
-                  darkMode
-                    ? "border-indigo-400"
-                    : "border-orange-400"
-                }`}
+                className="mx-auto rounded-full object-cover border-2"
                 style={{
                   width: cardWidth / 2,
                   height: cardWidth / 2,
+                  borderColor: darkMode ? "#818CF8" : "#FB923C",
                 }}
               />
-
               <div>
-                <h3
-                  className={`font-semibold mt-4 text-sm md:text-lg`}
-                  style={{ fontSize: cardWidth / 15 }}
-                >
+                <h3 className="font-semibold mt-4" style={{ fontSize: cardWidth / 15 }}>
                   {t.name}
                 </h3>
 
@@ -152,25 +136,19 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
                     <FaStar
                       key={i}
                       size={Math.max(12, cardWidth / 25)}
-                      className={
-                        i < t.rating ? "text-yellow-400" : "text-gray-300"
-                      }
+                      className={i < t.rating ? "text-yellow-400" : "text-gray-300"}
                     />
                   ))}
                 </div>
 
-                <p
-                  className={`text-sm md:text-base`}
-                  style={{ fontSize: cardWidth / 20 }}
-                >
-                  {short}
-                </p>
+                <p style={{ fontSize: cardWidth / 20 }}>{short}</p>
 
                 {short !== t.feedback && (
                   <button
                     onClick={() => handleReadMore(t)}
-                    className={`mt-2 md:mt-3 font-medium hover:underline
-                      ${darkMode ? "text-indigo-400" : "text-orange-500"}`}
+                    className={`mt-2 md:mt-3 font-medium hover:underline ${
+                      darkMode ? "text-indigo-400" : "text-orange-500"
+                    }`}
                   >
                     Read More →
                   </button>
@@ -186,15 +164,16 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
   if (loading) {
     return (
       <section
-        className={`relative py-20 flex justify-center items-center
-          ${darkMode
+        className={`relative py-20 flex justify-center items-center ${
+          darkMode
             ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700"
             : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
-          }`}
+        }`}
       >
         <div
-          className={`w-12 h-12 border-4 border-t-transparent border-b-transparent rounded-full animate-spin
-            ${darkMode ? "border-indigo-400" : "border-orange-400"}`}
+          className={`w-12 h-12 border-4 border-t-transparent border-b-transparent rounded-full animate-spin ${
+            darkMode ? "border-indigo-400" : "border-orange-400"
+          }`}
         />
       </section>
     );
@@ -204,27 +183,25 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
 
   return (
     <section
-      className={`relative overflow-hidden py-16
-        ${darkMode
+      className={`relative overflow-hidden py-16 sm:py-20 transition-colors duration-500 ${
+        darkMode
           ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700"
           : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
-        }`}
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-16 relative">
-        <h2 className="text-center font-bold mb-10 text-[clamp(1.4rem,3vw,2rem)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-16 relative">
+        <h2 className="text-center font-bold mb-8 sm:mb-12 text-[clamp(1.4rem,3vw,2rem)] sm:text-[clamp(1.6rem,3vw,2.5rem)]">
           What Our{" "}
-          <span className={darkMode ? "text-blue-400" : "text-blue-600"}>
-            Students Say
-          </span>
+          <span className={darkMode ? "text-blue-400" : "text-blue-600"}>Students Say</span>
         </h2>
 
         <div className="relative flex justify-center items-center">
-          {/* Left Arrow */}
+          {/* Left Arrow (hidden on mobile) */}
           <button
             onClick={prevSlide}
-            className={`hidden sm:flex absolute left-0 md:-left-10 top-1/2 -translate-y-1/2
-              p-2 md:p-3 rounded-full shadow-md transition z-20
-              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
+            className={`hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full shadow-md z-20 ${
+              darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"
+            }`}
           >
             <FaChevronLeft />
           </button>
@@ -232,21 +209,19 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
           {/* Carousel */}
           <div className="overflow-hidden" style={{ width: visibleWidth }}>
             <div
-              className="flex transition-transform duration-700 ease-in-out py-8 md:py-12"
-              style={{
-                transform: `translateX(-${translateX}px)`,
-                gap: GAP,
-              }}
+              className="flex transition-transform duration-700 ease-in-out py-8"
+              style={{ transform: `translateX(-${translateX}px)`, gap: GAP }}
             >
               {cards}
             </div>
           </div>
 
-          {/* Right Arrow */}
+          {/* Right Arrow (hidden on mobile) */}
           <button
             onClick={nextSlide}
-            className={`hidden sm:flex absolute right-0 translate-x-10 z-10 p-2 md:p-3 rounded-full
-              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
+            className={`hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full shadow-md z-20 ${
+              darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"
+            }`}
           >
             <FaChevronRight />
           </button>
@@ -256,18 +231,14 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
         {modalTestimonial && (
           <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center">
             <div className="bg-white dark:bg-gray-800 max-w-md w-full p-6 rounded-2xl mx-4">
-              <h3 className="text-xl font-bold mb-4">
-                {modalTestimonial.name}'s Feedback
-              </h3>
+              <h3 className="text-xl font-bold mb-4">{modalTestimonial.name}'s Feedback</h3>
               <p className="mb-6">{modalTestimonial.feedback}</p>
               <div className="text-right">
                 <button
                   onClick={handleCloseModal}
-                  className={`px-6 py-2 rounded-xl
-                    ${darkMode
-                      ? "bg-indigo-400 text-gray-900"
-                      : "bg-orange-500 text-white"
-                    }`}
+                  className={`px-6 py-2 rounded-xl ${
+                    darkMode ? "bg-indigo-400 text-gray-900" : "bg-orange-500 text-white"
+                  }`}
                 >
                   Close
                 </button>

@@ -19,7 +19,7 @@ export const mentors = [
       "Shiva is the founder of the school and a dedicated yoga teacher specializing in Asana, Ashtanga Vinyasa, Hatha Yoga, and alignment & adjustments.",
       "He has completed both his Bachelor’s and Master’s degrees in Yogic Science, and his journey in yoga has been deeply rooted in traditional learning. Shiva has studied under many experienced and ancient yoga teachers and has spent significant time living and learning in ashrams, gaining authentic knowledge of classical yoga philosophy, discipline, and practice.",
       "For the past 5 years, Shiva has been teaching yoga online with various international yoga schools, sharing his experience with students from around the world. His teaching style emphasizes safe alignment, mindful movement, breath awareness, and traditional yogic values, making his classes suitable for both beginners and advanced practitioners.",
-      "As the founder, Shiva’s vision is to preserve the purity of yoga while offering high-quality, sincere, and transformative education to students globally"
+      "As the founder, Shiva’s vision is to preserve the purity of yoga while offering high-quality, sincere, and transformative education to students globally."
     ]
   },
   {
@@ -28,10 +28,10 @@ export const mentors = [
     image: rahulImg,
     speciality: "Mantra, Pranayama & Meditation Teacher",
     desc: [
-        "Rahul Ji is a highly experienced Mantra Teacher and a true master of Sanskrit Mantra chantinsciencesg. With more than 10 years of dedicated teaching experience, he has been sharing the sacred wisdom of Mantra, Pranayama, and Meditation with sincere devotion.",
+        "Rahul Ji is a highly experienced Mantra Teacher and a true master of Sanskrit Mantra chanting. With more than 10 years of dedicated teaching experience, he has been sharing the sacred wisdom of Mantra, Pranayama, and Meditation with sincere devotion.",
         "He is deeply knowledgeable, highly qualified, and exceptionally talented in the traditional yogic sciences. Rahul Ji’s teaching style is rooted in authentic lineage, clarity, and spiritual depth, helping students connect with the true vibration and meaning of Sanskrit Mantras.",
-      "Through his guidance, students experience not only correct pronunciation and rhythm of Mantras, but also their energetic, mental, and spiritual benefits. His classes create a peaceful, focused, and transformative atmosphere, supporting inner balance, breath awareness, and meditation practice",
-      "Rahul Ji is an integral part of our yoga school, offering genuine teachings that inspire discipline, awareness, and inner awakening."
+        "Through his guidance, students experience not only correct pronunciation and rhythm of Mantras, but also their energetic, mental, and spiritual benefits. His classes create a peaceful, focused, and transformative atmosphere, supporting inner balance, breath awareness, and meditation practice."
+        ,"Rahul Ji is an integral part of our yoga school, offering genuine teachings that inspire discipline, awareness, and inner awakening."
     ]
   },
   {
@@ -86,10 +86,10 @@ export const mentors = [
     image: jadeImg,
     speciality: "Head of Management & Marketing",
     desc: [
-      "Jade is from France and is the backbone of our school.",
-      "She manages marketing operations and the management team.",
-      "She holds a Master’s degree in Marketing and Management.",
-      "Her work ensures smooth functioning of all programs."
+      "Jade is from France and is the backbone of our school, playing a key role in its organization, growth, and international presence. She manages all marketing operations and the entire management team, ensuring smooth and professional functioning of the school.",
+      "She holds a Master’s degree in Marketing and Management and brings strong expertise, strategic vision, and leadership to the school. Her qualifications and experience help maintain high standards in planning, communication, and student support.",
+      "With her dedication and professionalism, Jade ensures that all programs—yoga teacher trainings, retreats, and workshops—are managed with clarity and care. Her contribution allows the teaching team to focus fully on delivering authentic yoga education while students enjoy a well-organized and supportive learning environment.",
+
     ]
   }
 ];

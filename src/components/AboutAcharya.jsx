@@ -50,7 +50,7 @@ const AboutAcharya = ({ darkMode }) => {
         </div>
 
         <h3 className={`text-center text-[clamp(1.4rem,3vw,2rem)] md:text-[clamp(2rem,4vw,2.5rem)] font-semibold mt-16 ${darkMode ? "text-orange-400" : "text-orange-600"}`}>
-          Acharya Shiv Ji
+           Shiv Ji
         </h3>
 
         <div className="mt-16 grid md:grid-cols-2 gap-8 items-center">
