@@ -2,7 +2,7 @@ import React, { memo, useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import hero001 from "../assets/hero/hero001.webp";
 
-const Hero = ({ darkMode }) => {  // receive darkMode as prop from Navbar
+const Hero = ({ darkMode }) => {  
   const navigate = useNavigate();
   const goToCourses = useCallback(() => navigate("/classes"), [navigate]);
   const goToContact = useCallback(() => navigate("/contact"), [navigate]);
