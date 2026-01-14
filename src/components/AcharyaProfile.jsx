@@ -6,7 +6,7 @@ import shiva003 from "../assets/about/archarya/shiva003.webp";
 const AcharyaProfile = ({ darkMode }) => {
   return (
     <section
-      className={`w-full relative transition-colors duration-500
+      className={`w-full overflow-x-hidden relative transition-colors duration-500
         ${darkMode 
           ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 text-gray-200"
           : "bg-gradient-to-r from-blue-50 via-white to-blue-100 text-gray-900"
@@ -34,7 +34,7 @@ const AcharyaProfile = ({ darkMode }) => {
 
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6 md:px-16">
           <h1 className="font-bold leading-tight text-[clamp(2rem,4vw,3.4rem)] text-white">
-            Acharya Shiva Ji
+            Shiva Ji
           </h1>
           <p className="mt-3 font-semibold text-[clamp(1.1rem,2.5vw,1.5rem)] text-indigo-200">
             Founder · Brahma Yogapeeth

@@ -33,7 +33,7 @@ const MentorsPage = ({ darkMode }) => {
 
   return (
     <section
-      className={`w-full relative transition-colors duration-500
+      className={`w-full overflow-x-hidden relative transition-colors duration-500
         ${
           darkMode
             ? "bg-gradient-to-br from-gray-900 via-gray-800 to-gray-700 text-gray-100"

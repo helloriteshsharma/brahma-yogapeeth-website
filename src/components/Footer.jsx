@@ -1,5 +1,10 @@
 import React, { memo } from "react";
 import { NavLink } from "react-router-dom";
+
+import lightImage from "../assets/logo01.png";
+import darkImage from "../assets/logo02.png";
+
+
 import {
   FaFacebookF,
   FaInstagram,
@@ -36,34 +41,30 @@ const Footer = ({ darkMode }) => {
           gap-10 text-center sm:text-left
         "
       >
-        <div className="space-y-4">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-wide">
-            Brahma{" "}
-            <span
-              className={`bg-clip-text text-transparent bg-gradient-to-r
-                ${
-                  darkMode
-                    ? "from-indigo-400 via-purple-400 to-pink-400"
-                    : "from-blue-600 via-purple-500 to-pink-500"
-                }`}
-            >
-              Yogapeeth
-            </span>
-          </h2>
-          <p className="text-sm sm:text-[0.95rem] leading-relaxed opacity-90 max-w-sm mx-auto sm:mx-0">
-            A sacred space for holistic wellness, discipline, and spiritual
-            growth through authentic yoga traditions.
-          </p>
-        </div>
+        <div className="flex flex-col items-center space-y-4 text-center">
+              {/* Logo */}
+              <img
+                src={darkMode ? darkImage : lightImage}
+                alt="Brahma Yogapeeth"
+                className="h-10 md:h-12"
+              />
+
+              {/* Description */}
+              <p className="text-sm sm:text-[0.95rem] leading-relaxed opacity-90 max-w-sm">
+                A sacred space for holistic wellness, discipline, and spiritual
+                growth through authentic yoga traditions.
+              </p>
+            </div>
+
 
         <div>
           <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
           <ul className="space-y-2 text-sm">
             {[
-              { to: "/", label: "Home" },
-              { to: "/classes", label: "Courses" },
-              { to: "/gallery", label: "Gallery" },
-              { to: "/contact", label: "Contact" },
+              { to: "#", label: "Retreate in Bali" },
+              { to: "#", label: "Reteate in KerAla" },
+              { to: "#", label: "Retreate in Goa" },
+              { to: "#", label: "Retreate in Rishikesh" },
             ].map((link) => (
               <li key={link.to}>
                 <NavLink
@@ -80,24 +81,42 @@ const Footer = ({ darkMode }) => {
         <div>
           <h3 className="font-semibold text-lg mb-4">About</h3>
           <ul className="space-y-2 text-sm opacity-85">
-            <li>Brahma Yogapeeth</li>
+            {/* <li>Brahma Yogapeeth</li>
             <li>Acharya Shiva Ji</li>
             <li>Our Mentors</li>
-            <li>Yoga Philosophy</li>
+            <li>Yoga Philosophy</li> */}
+            {[
+              { to: "/about/", label: "Brahma Yogapeeth" },
+              { to: "/about-acharya", label: "Acharya Shiva Ji" },
+              { to: "/about/mentors", label: "Our Mentors" },
+              { to: "#", label: "Yoga Philosophy" },
+            ].map((link) => (
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  className="opacity-80 hover:opacity-100 hover:text-indigo-500 transition"
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
         </div>
 
         <div className="space-y-3">
           <h3 className="font-semibold text-lg mb-4">Contact</h3>
           <p className="text-sm opacity-85">
-            📍 Rishikesh, Uttarakhand, India
+            📍 Jonk Gao Ram Jhula Rishikesh Uttarakhand
           </p>
           <p className="text-sm opacity-85 break-all sm:break-normal">
-            ✉️ info@brahmayogapeeth.com
+            ✉️ brahmayogapeeth.foundation@gmail.com
+          </p>
+          <p className="text-sm opacity-85 break-all sm:break-normal">
+            📞  91 9368979367
           </p>
 
           {/* SOCIAL ICONS */}
-          <div className="flex justify-center sm:justify-start gap-3 pt-3">
+          {/* <div className="flex justify-center sm:justify-start gap-3 pt-3">
             {[FaFacebookF, FaInstagram, FaYoutube, FaLinkedinIn].map(
               (Icon, i) => (
                 <button
@@ -114,7 +133,7 @@ const Footer = ({ darkMode }) => {
                 </button>
               )
             )}
-          </div>
+          </div> */}
         </div>
       </div>
 

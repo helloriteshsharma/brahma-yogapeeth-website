@@ -17,7 +17,7 @@ const MentorDetails = ({ darkMode }) => {
 
   return (
     <section
-      className={`w-full px-4 md:px-16 py-16 md:py-24 transition-colors duration-500
+      className={`w-full overflow-hidden px-4 md:px-16 py-16 md:py-24 transition-colors duration-500
         ${darkMode ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 text-gray-200"
                    : "bg-gradient-to-br from-blue-50 via-white to-purple-100 text-gray-900"}`}
     >

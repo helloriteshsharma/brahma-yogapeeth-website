@@ -108,7 +108,7 @@ const EnrollPage = ({ darkMode }) => {
     >
       <ToastContainer />
       <section
-        className={`relative min-h-screen py-20 px-6 transition-colors duration-500 font-sans
+        className={`w-full overflow-x-hidden relative min-h-screen py-20 px-6 transition-colors duration-500 font-sans
           ${darkMode
             ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 text-gray-100"
             : "bg-gradient-to-r from-blue-50 via-white to-blue-100 text-gray-900"

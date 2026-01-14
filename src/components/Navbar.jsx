@@ -1,163 +1,233 @@
-import React, { useState, useEffect, useMemo, useRef, memo } from "react";
+import React, { useState, memo } from "react";
 import { NavLink } from "react-router-dom";
 import lightImage from "../assets/logo01.png";
 import darkImage from "../assets/logo02.png";
 import lightModeIcon from "../assets/light-mode.png";
-import darkModeIcon from "../assets/dark-mode.png";  
+import darkModeIcon from "../assets/dark-mode.png";
 
 const Navbar = ({ darkMode, setDarkMode }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const ticking = useRef(false);
+  const [courseOpen, setCourseOpen] = useState(false);
+  const [retreatOpen, setRetreatOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => {
-      if (!ticking.current) {
-        requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 40);
-          ticking.current = false;
-        });
-        ticking.current = true;
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const linkBase = useMemo(
-    () =>
-      "relative font-medium transition-colors duration-300 " +
-      "after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 " +
-      "after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full",
-    []
-  );
-
-  const activeLink = useMemo(
-    () => "text-indigo-500 after:w-full font-semibold",
-    []
-  );
+  const dropdownHover = darkMode
+    ? "hover:bg-gray-700"
+    : "hover:bg-indigo-100";
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 backdrop-blur-xl transition-all duration-300
-        ${darkMode
-          ? "bg-gradient-to-r from-gray-900/80 via-gray-800/80 to-gray-700/80"
-          : "bg-gradient-to-r from-blue-50/80 via-white/80 to-blue-100/80"
-        } h-16 shadow-md`}
+      className={`fixed top-0 left-0 w-full z-50 backdrop-blur-xl transition-colors duration-500
+        ${darkMode ? "bg-gray-900 text-white" : "bg-white text-black"} shadow-md`}
     >
-      <div className="max-w-7xl mx-auto h-full px-6 md:px-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto h-16 px-6 flex items-center justify-between">
 
-        <NavLink to="/" className="flex items-center shrink-0">
+        {/* LOGO */}
+        <NavLink to="/" onClick={() => setMenuOpen(false)}>
           <img
             src={darkMode ? darkImage : lightImage}
             alt="Brahma Yogapeeth"
-            className="h-10 md:h-12 w-auto object-contain transition-all duration-500"
+            className="h-10 md:h-12"
           />
         </NavLink>
 
+        {/* DESKTOP MENU */}
+        <div className="hidden md:flex gap-6 items-center text-sm font-medium">
 
-        <div className="hidden md:flex items-center gap-6 lg:gap-8 text-[1rem]">
-          <NavLink to="/" className={({ isActive }) => (isActive ? activeLink : linkBase)}>Home</NavLink>
+          <NavLink to="/" className="hover:text-indigo-500 transition-colors">Home</NavLink>
 
+          {/* ABOUT (DESKTOP) */}
           <div className="relative group">
-            <button className={linkBase}>About</button>
-            <div
-              className={`absolute top-full left-0 mt-3 w-56 rounded-xl overflow-hidden
-                shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible
-                transition-all duration-300
-                ${darkMode ? "bg-gray-800" : "bg-white"}`}
+            <button className="hover:text-indigo-500 transition-colors">About</button>
+            <div className={`absolute top-full left-0 mt-2 w-56 rounded shadow transition-all duration-300
+              ${darkMode ? "bg-gray-800" : "bg-white"} opacity-0 invisible group-hover:opacity-100 group-hover:visible`}
+            >
+              <NavLink to="/about" className={`block px-4 py-2 ${dropdownHover}`}>Brahma Yogapeeth</NavLink>
+              <NavLink to="/about-acharya" className={`block px-4 py-2 ${dropdownHover}`}>Acharya Shiva Ji</NavLink>
+              <NavLink to="/about/mentors" className={`block px-4 py-2 ${dropdownHover}`}>Our Mentors</NavLink>
+            </div>
+          </div>
+
+          {/* COURSES (DESKTOP) */}
+          <div className="relative group">
+            <button className="hover:text-indigo-500 transition-colors">Courses</button>
+            <div className={`absolute top-full left-0 mt-2 w-60 rounded shadow transition-all duration-300
+              ${darkMode ? "bg-gray-800" : "bg-white"} opacity-0 invisible group-hover:opacity-100 group-hover:visible`}
             >
               {[
-                { to: "/about", label: "Brahma Yogapeeth" },
-                { to: "/about-acharya", label: "Acharya Shiva Ji" },
-                { to: "/about/mentors", label: "Our Mentors" },
-              ].map((item) => (
+                "/classes",
+                "#",
+                "#",
+                "#",
+                "#",
+                "#",
+                "#"
+              ].map((path, i) => (
                 <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className="block px-4 py-2 text-sm hover:bg-indigo-100 dark:hover:bg-gray-700"
+                  key={path + i}
+                  to={path}
+                  className={`block px-4 py-2 ${dropdownHover}`}
                 >
-                  {item.label}
+                  {[
+                    "All Courses",
+                    "YTT 300 hour",
+                    "YTT 400 hour",
+                    "Ashtanga",
+                    "Hatha",
+                    "Pranayama",
+                    "Meditation",
+                  ][i]}
                 </NavLink>
               ))}
             </div>
           </div>
 
-          <NavLink to="/classes" className={({ isActive }) => (isActive ? activeLink : linkBase)}>Courses</NavLink>
-          <NavLink to="/gallery" className={({ isActive }) => (isActive ? activeLink : linkBase)}>Gallery</NavLink>
-          <NavLink to="/contact" className={({ isActive }) => (isActive ? activeLink : linkBase)}>Contact</NavLink>
-
-   
-                <button
-                  onClick={() => setDarkMode(!darkMode)}
-                  className={`ml-4 p-2 rounded-md border-2 transition-transform duration-500 hover:scale-110
-                    ${darkMode ? "border-indigo-400 bg-gray-800 text-gray-200" : "border-orange-400 bg-white text-gray-900"}`}
+          {/* RETREATS (DESKTOP) */}
+          <div className="relative group">
+            <button className="hover:text-indigo-500 transition-colors">Retreats</button>
+            <div className={`absolute top-full left-0 mt-2 w-56 rounded shadow transition-all duration-300
+              ${darkMode ? "bg-gray-800" : "bg-white"} opacity-0 invisible group-hover:opacity-100 group-hover:visible`}
+            >
+              {["Bali", "Kerala", "Goa", "Rishikesh"].map(place => (
+                <NavLink
+                  key={place}
+                  className={`block px-4 py-2 ${dropdownHover}`}
                 >
-                  <img
-                    src={darkMode ? darkModeIcon : lightModeIcon}
-                    alt={darkMode ? "Dark Mode" : "Light Mode"}
-                    className="h-6 w-6 object-contain transition-all duration-500"
-                  />
-                </button>
+                  Retreat in {place}
+                </NavLink>
+              ))}
+            </div>
+          </div>
+
+          <NavLink to="/gallery" className="hover:text-indigo-500 transition-colors">Gallery</NavLink>
+          <NavLink to="/contact" className="hover:text-indigo-500 transition-colors">Contact</NavLink>
+
+          {/* DARK MODE TOGGLE */}
+          <button onClick={() => setDarkMode(!darkMode)} className="ml-4 p-2 border rounded">
+            <img
+              src={darkMode ? darkModeIcon : lightModeIcon}
+              alt="theme"
+              className="h-5 w-5"
+            />
+          </button>
 
         </div>
 
-       
-        <button className="md:hidden text-3xl" onClick={() => setMenuOpen((p) => !p)}>
+        {/* MOBILE MENU BUTTON */}
+        <button className="md:hidden text-3xl" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? "✕" : "☰"}
         </button>
       </div>
 
-
+      {/* ================= MOBILE MENU ================= */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500
-          ${menuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"}
-          ${darkMode
-            ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700"
-            : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
-          }`}
+        ${menuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"}
+        ${darkMode ? "bg-gray-900 text-white" : "bg-white text-black"}`}
       >
-        <div className="flex flex-col px-6 py-4 space-y-2">
-          {["/", "/classes", "/gallery", "/contact"].map((path, i) => (
-            <NavLink
-              key={path}
-              to={path}
-              onClick={() => setMenuOpen(false)}
-              className="px-4 py-2 rounded-md hover:bg-indigo-100 dark:hover:bg-gray-700"
-            >
-              {["Home", "Courses", "Gallery", "Contact"][i]}
-            </NavLink>
-          ))}
+        <div className="px-6 py-4 space-y-2">
 
-          {/* MOBILE ABOUT */}
+          {/* HOME */}
+          <NavLink to="/" onClick={() => setMenuOpen(false)} className="block px-4 py-2">Home</NavLink>
+
+          {/* ABOUT (MOBILE) */}
           <button
-            onClick={() => setAboutOpen((p) => !p)}
-            className="flex justify-between px-4 py-2 rounded-md hover:bg-indigo-100 dark:hover:bg-gray-700"
+            onClick={() => setAboutOpen(!aboutOpen)}
+            className="w-full flex justify-between px-4 py-2"
           >
             About
             <span className={`transition-transform ${aboutOpen ? "rotate-180" : ""}`}>▼</span>
           </button>
-
-          <div
-            className={`overflow-hidden transition-all duration-300
-              ${aboutOpen ? "max-h-40" : "max-h-0"}`}
-          >
-            {[
-              { to: "/about", label: "Brahma Yogapeeth" },
+          <div className={`overflow-hidden transition-all duration-300 ${aboutOpen ? "max-h-40" : "max-h-0"}`}>
+            {[{ to: "/about", label: "Brahma Yogapeeth" },
               { to: "/about-acharya", label: "Acharya Shiva Ji" },
-              { to: "/about/mentors", label: "Our Mentors" },
-            ].map((item) => (
+              { to: "/about/mentors", label: "Our Mentors" }].map(item => (
               <NavLink
                 key={item.to}
                 to={item.to}
-                onClick={() => setMenuOpen(false)}
-                className="block px-8 py-1 text-sm hover:bg-indigo-50 dark:hover:bg-gray-700"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setAboutOpen(false);
+                }}
+                className={`block px-6 py-2 text-sm ${dropdownHover}`}
               >
                 {item.label}
               </NavLink>
             ))}
           </div>
+
+          {/* COURSES (MOBILE) */}
+          <button
+            onClick={() => setCourseOpen(!courseOpen)}
+            className="w-full flex justify-between px-4 py-2"
+          >
+            Courses
+            <span className={`transition-transform ${courseOpen ? "rotate-180" : ""}`}>▼</span>
+          </button>
+          <div className={`overflow-hidden transition-all duration-300 ${courseOpen ? "max-h-[500px]" : "max-h-0"}`}>
+            {[
+              "/classes",
+              "#",
+              "#",
+              "#",
+              "#",
+              "#",
+              "#"
+            ].map((path, i) => (
+              <NavLink
+                key={path + i}
+                to={path}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setCourseOpen(false);
+                }}
+                className={`block px-6 py-2 text-sm ${dropdownHover}`}
+              >
+                {[
+                  "All Courses",
+                  "YTT 300 hour",
+                  "YTT 400 hour",
+                  "Ashtanga",
+                  "Hatha",
+                  "Pranayama",
+                  "Meditation",
+                ][i]}
+              </NavLink>
+            ))}
+          </div>
+
+          {/* RETREATS (MOBILE) */}
+          <button
+            onClick={() => setRetreatOpen(!retreatOpen)}
+            className="w-full flex justify-between px-4 py-2"
+          >
+            Retreats
+            <span className={`transition-transform ${retreatOpen ? "rotate-180" : ""}`}>▼</span>
+          </button>
+          <div className={`overflow-hidden transition-all duration-300 ${retreatOpen ? "max-h-60" : "max-h-0"}`}>
+            {["Bali", "Kerala", "Goa", "Rishikesh"].map(place => (
+              <NavLink
+                key={place}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setRetreatOpen(false);
+                }}
+                className={`block px-6 py-2 text-sm ${dropdownHover}`}
+              >
+                Retreat in {place}
+              </NavLink>
+            ))}
+          </div>
+
+          {/* OTHER LINKS */}
+          <NavLink to="/gallery" onClick={() => setMenuOpen(false)} className="block px-4 py-2">Gallery</NavLink>
+          <NavLink to="/contact" onClick={() => setMenuOpen(false)} className="block px-4 py-2">Contact</NavLink>
+
+          {/* DARK MODE BUTTON */}
+          <button onClick={() => setDarkMode(!darkMode)} className="mt-4 p-2 border rounded">
+            <img src={darkMode ? darkModeIcon : lightModeIcon} alt="theme" className="h-5" />
+          </button>
+
         </div>
       </div>
     </nav>

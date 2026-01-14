@@ -13,7 +13,7 @@ const AboutSections = ({ darkMode }) => {
     : "bg-gradient-to-r from-blue-50 via-white to-blue-100 text-gray-900";
 
   return (
-    <section className={`w-full transition-colors duration-500 ${gradientBg}`}>
+    <section className={`w-full overflow-x-hidden transition-colors duration-500 ${gradientBg}`}>
       <div className="relative h-[60vh] min-h-[420px] w-full overflow-hidden">
         <img
           src={banner001}

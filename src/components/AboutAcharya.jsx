@@ -7,7 +7,7 @@ const AboutAcharya = ({ darkMode }) => {
 
   return (
     <section
-      className={`w-full relative overflow-hidden transition-colors duration-500 py-16 font-sans
+      className={`w-full overflow-x-hidden relative overflow-hidden transition-colors duration-500 py-16 font-sans
         ${darkMode
           ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 text-gray-100"
           : "bg-gradient-to-r from-blue-50 via-white to-blue-100 text-gray-900"
