@@ -27,3 +27,5 @@ const AboutAcharyaPage = ({ darkMode }) => {
 };
 
 export default AboutAcharyaPage;
+
+// DONE

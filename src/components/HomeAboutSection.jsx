@@ -77,3 +77,6 @@ const HomeAboutSection = ({ darkMode }) => {
 };
 
 export default memo(HomeAboutSection);
+
+
+// DONE

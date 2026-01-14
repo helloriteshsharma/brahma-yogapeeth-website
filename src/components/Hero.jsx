@@ -90,3 +90,5 @@ const Hero = ({ darkMode }) => {
 };
 
 export default memo(Hero);
+
+// DONE

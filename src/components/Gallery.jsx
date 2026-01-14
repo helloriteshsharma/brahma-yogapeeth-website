@@ -54,7 +54,7 @@ const Gallery = ({ darkMode }) => {
   const currentImages = filteredImages.slice(startIndex, startIndex + IMAGES_PER_PAGE);
   const goToPage = (page) => setCurrentPage(Math.min(Math.max(1, page), totalPages));
 
-  // Scroll top on page or filter change
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [currentPage, selectedCategory]);
@@ -204,3 +204,6 @@ const Gallery = ({ darkMode }) => {
 };
 
 export default Gallery;
+
+
+// DONE

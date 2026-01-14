@@ -159,7 +159,7 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
             : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
         }`}
     >
-      {/* 🔥 SAME CONTAINER AS HERO */}
+      
       <div className="max-w-7xl mx-auto px-6 md:px-16 relative">
         <h2 className="text-center font-bold mb-12 text-[clamp(1.6rem,3vw,2.5rem)]">
           What Our{" "}
@@ -168,9 +168,9 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
           </span>
         </h2>
 
-        {/* CAROUSEL */}
+     
         <div className="relative flex justify-center items-center">
-          {/* LEFT */}
+         
           <button
             onClick={prevSlide}
             className={`hidden sm:flex absolute left-0 md:-left-10 top-1/2 -translate-y-1/2
@@ -180,7 +180,7 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
             <FaChevronLeft />
           </button>
 
-          {/* VIEWPORT */}
+     
           <div
             className="overflow-hidden"
             style={{ width: visibleWidth }}
@@ -196,7 +196,7 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
             </div>
           </div>
 
-          {/* RIGHT */}
+         
           <button
             onClick={nextSlide}
             className={`hidden sm:flex absolute right-0 translate-x-10 z-10 p-3 rounded-full
@@ -207,7 +207,7 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
         </div>
       </div>
 
-      {/* MODAL */}
+   
       {modalTestimonial && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center">
           <div className="bg-white dark:bg-gray-800 max-w-md w-full p-6 rounded-2xl mx-4">
@@ -236,3 +236,5 @@ const HeroTestimonialsCarousel = ({ darkMode }) => {
 };
 
 export default memo(HeroTestimonialsCarousel);
+
+// DONE

@@ -123,7 +123,7 @@ const GalleryCarousel = ({ darkMode = false }) => {
         </h2>
 
         <div className="relative flex justify-center items-center">
-          {/* LEFT */}
+          
           <button
             onClick={prevSlide}
             className={`hidden md:flex absolute left-0 md:-left-10 top-1/2 -translate-y-1/2
@@ -169,3 +169,5 @@ const GalleryCarousel = ({ darkMode = false }) => {
 };
 
 export default memo(GalleryCarousel);
+
+// DONE
