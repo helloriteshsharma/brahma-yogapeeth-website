@@ -2,8 +2,8 @@ import React, { useState, useEffect, useMemo, useRef, memo } from "react";
 import { NavLink } from "react-router-dom";
 import lightImage from "../assets/logo01.png";
 import darkImage from "../assets/logo02.png";
-import lightModeIcon from "../assets/light-mode.png"; // Add your light PNG
-import darkModeIcon from "../assets/dark-mode.png";   // Add your dark PNG
+import lightModeIcon from "../assets/light-mode.png";
+import darkModeIcon from "../assets/dark-mode.png";  
 
 const Navbar = ({ darkMode, setDarkMode }) => {
   const [menuOpen, setMenuOpen] = useState(false);

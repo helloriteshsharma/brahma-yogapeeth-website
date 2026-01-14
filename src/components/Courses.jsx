@@ -58,7 +58,7 @@ const Courses = ({ darkMode }) => {
             : "bg-gradient-to-br from-blue-50 via-white to-blue-100 text-gray-900"
         }`}
     >
-      {/* Decorative blobs */}
+      
       <div
         className={`absolute top-0 -left-20 w-72 h-72 rounded-full blur-3xl animate-pulse-slow
           ${darkMode ? "bg-purple-500/30" : "bg-purple-200/30"}`}
@@ -69,7 +69,7 @@ const Courses = ({ darkMode }) => {
       />
 
       <div className="max-w-7xl mx-auto w-full px-6 md:px-16 pt-28 pb-28 relative z-10">
-        {/* Heading */}
+      
         <div className="text-center mb-14">
           <h2 className="font-extrabold text-[clamp(1.6rem,3vw,2.8rem)] mb-4">
             Our{" "}
