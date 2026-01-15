@@ -88,7 +88,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             <div className={`absolute top-full left-0 mt-2 w-56 rounded shadow transition-all duration-300
               ${darkMode ? "bg-gray-800" : "bg-white"} opacity-0 invisible group-hover:opacity-100 group-hover:visible`}
             >
-              {["Bali", "Kerala", "Goa", "Rishikesh"].map(place => (
+              {["Bali", "Kerla", "Goa", "Rishikesh"].map(place => (
                 <NavLink
                   key={place}
                   className={`block px-4 py-2 ${dropdownHover}`}
@@ -205,7 +205,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             <span className={`transition-transform ${retreatOpen ? "rotate-180" : ""}`}>▼</span>
           </button>
           <div className={`overflow-hidden transition-all duration-300 ${retreatOpen ? "max-h-60" : "max-h-0"}`}>
-            {["Bali", "Kerala", "Goa", "Rishikesh"].map(place => (
+            {["Bali", "Kerla", "Goa", "Rishikesh"].map(place => (
               <NavLink
                 key={place}
                 onClick={() => {

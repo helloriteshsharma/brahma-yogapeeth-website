@@ -11,7 +11,7 @@ import Lightbox from "../components/Lightbox";
 import { getGalleryImages } from "../api/api";
 
 const CARD_WIDTH = 340;
-const GAP = 24;
+const GAP = 16;
 const AUTO_ROTATE_INTERVAL = 4000;
 
 const GalleryCarousel = ({ darkMode = false }) => {
@@ -25,12 +25,16 @@ const GalleryCarousel = ({ darkMode = false }) => {
   useEffect(() => {
     getGalleryImages()
       .then((res) => setImages(Array.isArray(res.data) ? res.data : []))
-      .catch((err) => console.error("Failed to fetch gallery images:", err));
+      .catch((err) =>
+        console.error("Failed to fetch gallery images:", err)
+      );
   }, []);
 
+  /* SAME responsive logic style */
   useEffect(() => {
     const update = () => {
-      if (window.innerWidth < 640) setCardsPerView(1);
+      if (window.innerWidth < 480) setCardsPerView(1);
+      else if (window.innerWidth < 768) setCardsPerView(1);
       else if (window.innerWidth < 1024) setCardsPerView(2);
       else setCardsPerView(3);
     };
@@ -49,7 +53,7 @@ const GalleryCarousel = ({ darkMode = false }) => {
     }, AUTO_ROTATE_INTERVAL);
 
     return () => clearInterval(intervalRef.current);
-  }, [images, cardsPerView]);
+  }, [images.length, cardsPerView]);
 
   const prevSlide = useCallback(() => {
     setCurrentIndex((prev) =>
@@ -80,7 +84,11 @@ const GalleryCarousel = ({ darkMode = false }) => {
             onClick={() => openLightbox(idx)}
             className={`cursor-pointer border rounded-2xl shadow-lg overflow-hidden
               transition-shadow hover:shadow-2xl
-              ${darkMode ? "border-indigo-400 bg-gray-800" : "border-orange-400 bg-white"}`}
+              ${
+                darkMode
+                  ? "border-indigo-400 bg-gray-800"
+                  : "border-orange-400 bg-white"
+              }`}
           >
             <img
               src={img.imageUrl}
@@ -98,24 +106,15 @@ const GalleryCarousel = ({ darkMode = false }) => {
 
   return (
     <section
-      className={`relative overflow-hidden py-20 transition-colors duration-500
-        ${darkMode
-          ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700"
-          : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
+      className={`relative overflow-hidden py-16 sm:py-20 transition-colors duration-500
+        ${
+          darkMode
+            ? "bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700"
+            : "bg-gradient-to-r from-blue-50 via-white to-blue-100"
         }`}
     >
-      <div
-        className={`absolute top-0 -left-20 w-72 h-72 rounded-full blur-3xl animate-pulse-slow
-          ${darkMode ? "bg-purple-500/30" : "bg-purple-200/30"}`}
-      />
-      <div
-        className={`absolute bottom-0 -right-24 w-96 h-96 rounded-full blur-3xl animate-pulse-slow
-          ${darkMode ? "bg-pink-500/20" : "bg-pink-200/20"}`}
-      />
-
-      <div className="relative max-w-7xl mx-auto px-6 md:px-6 z-10">
-
-        <h2 className="text-center font-bold mb-12 text-[clamp(1.6rem,3vw,2.5rem)]">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-16 z-10">
+        <h2 className="text-center font-bold mb-8 sm:mb-12 text-[clamp(1.4rem,3vw,2.5rem)]">
           Our{" "}
           <span className={darkMode ? "text-blue-400" : "text-blue-600"}>
             Gallery
@@ -123,19 +122,24 @@ const GalleryCarousel = ({ darkMode = false }) => {
         </h2>
 
         <div className="relative flex justify-center items-center">
-          {/* LEFT */}
+          {/* LEFT ARROW (MATCHES TESTIMONIALS) */}
           <button
             onClick={prevSlide}
-            className={`hidden md:flex absolute left-0 md:-left-10 top-1/2 -translate-y-1/2
-              p-3 rounded-full shadow-md z-20
-              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
+            className={`hidden sm:flex absolute left-0 md:-left-10
+              top-1/2 -translate-y-1/2 p-2 sm:p-3
+              rounded-full shadow-md z-20 ${
+                darkMode
+                  ? "bg-gray-800 text-white"
+                  : "bg-white text-gray-900"
+              }`}
           >
             <FaChevronLeft />
           </button>
 
+          {/* CAROUSEL */}
           <div className="overflow-hidden" style={{ width: visibleWidth }}>
             <div
-              className="flex transition-transform duration-700 ease-in-out"
+              className="flex transition-transform duration-700 ease-in-out py-8 sm:py-12"
               style={{
                 transform: `translateX(-${translateX}px)`,
                 gap: GAP,
@@ -147,9 +151,13 @@ const GalleryCarousel = ({ darkMode = false }) => {
 
           <button
             onClick={nextSlide}
-            className={`hidden md:flex absolute right-0 md:-right-10 top-1/2 -translate-y-1/2
-              p-3 rounded-full shadow-md z-20
-              ${darkMode ? "bg-gray-800 text-white" : "bg-white text-gray-900"}`}
+            className={`hidden sm:flex absolute right-0 md:translate-x-10
+              top-1/2 -translate-y-1/2 p-2 sm:p-3
+              rounded-full shadow-md z-20 ${
+                darkMode
+                  ? "bg-gray-800 text-white"
+                  : "bg-white text-gray-900"
+              }`}
           >
             <FaChevronRight />
           </button>

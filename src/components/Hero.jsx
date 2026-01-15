@@ -28,7 +28,7 @@ const Hero = ({ darkMode }) => {
         <div className="flex flex-col space-y-6 text-center md:text-left">
           <h1 className={`font-bold leading-tight text-[clamp(1.9rem,4vw,3.2rem)] 
             ${darkMode ? "text-gray-100" : "text-gray-900"}`}>
-            Best Yoga Retreats in Rishikesh, Bali, Goa, Kerala
+            Best Yoga Retreats in Rishikesh, Bali, Goa, Kerla
           </h1>
 
           <h2 className={`font-semibold leading-snug text-[clamp(1.4rem,3vw,2rem)]

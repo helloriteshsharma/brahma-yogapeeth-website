@@ -12,7 +12,7 @@ import jadeImg from "../assets/about/mentors/jade.webp";
 export const mentors = [
   {
     id: "001",
-    name: "Shiva Ji",
+    name: "Shiv Ji",
     speciality: "Founder & Lead Yoga Teacher",
     image: shivaImg,
     desc: [
@@ -79,7 +79,7 @@ export const mentors = [
       "By bridging modern anatomical understanding with the timeless wisdom of yoga, I offer a practical and sustainable approach to movement and well-being. My teaching focuses on improving mobility, building strength, preventing injury, and making yoga an effortless part of daily life—not just a practice on the mat, but a lifestyle.",
       "My mission is simple: to empower individuals to understand their bodies better, move intelligently, and experience long-term health through conscious movement and yoga."
     ]
-  },   // ✅ THIS COMMA WAS MISSING
+  },   
   {
     id: "007",
     name: "Jade",

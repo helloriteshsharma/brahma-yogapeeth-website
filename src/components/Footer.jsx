@@ -62,7 +62,7 @@ const Footer = ({ darkMode }) => {
           <ul className="space-y-2 text-sm">
             {[
               { to: "#", label: "Retreate in Bali" },
-              { to: "#", label: "Reteate in KerAla" },
+              { to: "#", label: "Reteate in Kerla" },
               { to: "#", label: "Retreate in Goa" },
               { to: "#", label: "Retreate in Rishikesh" },
             ].map((link) => (
