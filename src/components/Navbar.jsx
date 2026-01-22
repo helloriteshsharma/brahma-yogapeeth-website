@@ -60,8 +60,8 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 "#",
                 "#",
                 "#",
-                "#",
-                "#"
+                // "#",
+                // "#"
               ].map((path, i) => (
                 <NavLink
                   key={path + i}
@@ -70,12 +70,13 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 >
                   {[
                     "All Courses",
-                    "YTT 300 hour",
-                    "YTT 400 hour",
-                    "Ashtanga",
-                    "Hatha",
-                    "Pranayama",
-                    "Meditation",
+                  "Ytt 200 hour in Rishikesh",
+                  "Ytt 300 hour in Rishikesh",
+                  "Ytt 200 hour in Goa",
+                  "Astanga",
+                  // "Hatha",
+                  // "Pranayama",
+                  // "Meditation",
                   ][i]}
                 </NavLink>
               ))}
@@ -88,7 +89,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             <div className={`absolute top-full left-0 mt-2 w-56 rounded shadow transition-all duration-300
               ${darkMode ? "bg-gray-800" : "bg-white"} opacity-0 invisible group-hover:opacity-100 group-hover:visible`}
             >
-              {["Bali", "Kerla", "Goa", "Rishikesh"].map(place => (
+              {["Rishikesh","Goa", "Kerala", "Bali"].map(place => (
                 <NavLink
                   key={place}
                   className={`block px-4 py-2 ${dropdownHover}`}
@@ -171,8 +172,8 @@ const Navbar = ({ darkMode, setDarkMode }) => {
               "#",
               "#",
               "#",
-              "#",
-              "#"
+              // "#",
+              // "#"
             ].map((path, i) => (
               <NavLink
                 key={path + i}
@@ -185,12 +186,13 @@ const Navbar = ({ darkMode, setDarkMode }) => {
               >
                 {[
                   "All Courses",
-                  "YTT 300 hour",
-                  "YTT 400 hour",
-                  "Ashtanga",
-                  "Hatha",
-                  "Pranayama",
-                  "Meditation",
+                  "Ytt 200 hour in Rishikesh",
+                  "Ytt 300 hour in Rishikesh",
+                  "Ytt 200 hour in Goa",
+                  "Astanga",
+                  // "Hatha",
+                  // "Pranayama",
+                  // "Meditation",
                 ][i]}
               </NavLink>
             ))}
@@ -205,7 +207,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             <span className={`transition-transform ${retreatOpen ? "rotate-180" : ""}`}>▼</span>
           </button>
           <div className={`overflow-hidden transition-all duration-300 ${retreatOpen ? "max-h-60" : "max-h-0"}`}>
-            {["Bali", "Kerla", "Goa", "Rishikesh"].map(place => (
+            {["Rishikesh","Goa", "Kerala", "Bali"].map(place => (
               <NavLink
                 key={place}
                 onClick={() => {

@@ -21,7 +21,7 @@ const AcharyaProfile = ({ darkMode }) => {
           ${darkMode ? "bg-pink-500/20" : "bg-pink-200/20"}`}
       ></div>
 
-      <div className="relative h-[80vh] min-h-[520px] w-full overflow-hidden">
+      <div className="relative h-[100vh] min-h-[520px] w-full overflow-hidden">
         <img
           src={shiva001}
           alt="Acharya Shiva Ji"
@@ -37,7 +37,7 @@ const AcharyaProfile = ({ darkMode }) => {
             Shiva Ji
           </h1>
           <p className="mt-3 font-semibold text-[clamp(1.1rem,2.5vw,1.5rem)] text-indigo-200">
-            Founder · Brahma Yogapeeth
+             Brahma Yogapeeth
           </p>
         </div>
       </div>

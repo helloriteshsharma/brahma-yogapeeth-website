@@ -14,7 +14,7 @@ const AboutSections = ({ darkMode }) => {
 
   return (
     <section className={`w-full overflow-x-hidden transition-colors duration-500 ${gradientBg}`}>
-      <div className="relative h-[60vh] min-h-[420px] w-full overflow-hidden">
+      <div className="relative h-[100vh] min-h-[420px] w-full overflow-hidden">
         <img
           src={banner001}
           alt="Yoga Retreat"
@@ -107,7 +107,7 @@ const AboutSections = ({ darkMode }) => {
                 dilution or compromise.
               </p>
               <p>
-                Every program at Brahmya Yogapeeth is grounded in the timeless
+                Every program at Brahma Yogapeeth is grounded in the timeless
                 wisdom of traditional yogic scriptures and the guru–shishya
                 lineage that has been passed down for generations.
               </p>
@@ -179,7 +179,7 @@ const AboutSections = ({ darkMode }) => {
           text: (
             <>
               <p>
-                Our long-term goal is to establish Brahmya Yogapeeth as a trusted
+                Our long-term goal is to establish Brahma Yogapeeth as a trusted
                 international yoga school, known for authenticity, integrity,
                 and high-quality traditional yoga education.
               </p>
