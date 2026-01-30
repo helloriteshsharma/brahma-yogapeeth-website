@@ -9,7 +9,6 @@ const MentorCard = ({ mentor, darkMode }) => {
         ${darkMode ? "border-indigo-400 bg-gray-800 text-gray-200" : "border-orange-400 bg-white text-gray-900"}
         hover:scale-105 hover:shadow-2xl`}
     >
-      {/* Image */}
       <div className="w-full aspect-square overflow-hidden rounded-t-2xl">
         <img
           src={mentor.image}
@@ -18,7 +17,6 @@ const MentorCard = ({ mentor, darkMode }) => {
         />
       </div>
 
-      {/* Text content */}
       <div className="p-4 md:p-6 flex flex-col flex-grow text-center">
         <h2 className="text-lg sm:text-xl md:text-2xl font-bold line-clamp-2">
           {mentor.name}
@@ -27,7 +25,6 @@ const MentorCard = ({ mentor, darkMode }) => {
           {mentor.speciality}
         </p>
 
-        {/* View Profile */}
         <div className="mt-auto pt-4">
           <Link
             to={`/about/mentors/${mentor.id}`}

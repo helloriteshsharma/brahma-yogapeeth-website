@@ -93,7 +93,6 @@ const Testimonials = ({ darkMode }) => {
         ${darkMode ? "bg-gray-900" : "bg-gray-50"}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Title */}
         <h2
           className={`text-center font-bold mb-8
             text-[clamp(1.3rem,5vw,2rem)]
@@ -102,7 +101,6 @@ const Testimonials = ({ darkMode }) => {
           Testimonials
         </h2>
 
-        {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((t) => (
             <TestimonialCard

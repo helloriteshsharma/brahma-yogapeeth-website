@@ -101,7 +101,7 @@ const EnrollPage = ({ darkMode }) => {
   return (
     <PayPalScriptProvider
       options={{
-        "client-id": PAYPAL_CLIENT_ID, // ✅ Use env variable here
+        "client-id": PAYPAL_CLIENT_ID,
         currency: "INR",
         intent: "capture",
       }}
@@ -114,7 +114,7 @@ const EnrollPage = ({ darkMode }) => {
             : "bg-gradient-to-r from-blue-50 via-white to-blue-100 text-gray-900"
           }`}
       >
-        {/* Decorative blobs */}
+        
         <div
           className={`absolute top-0 -left-20 w-72 h-72 rounded-full blur-3xl animate-pulse-slow
             ${darkMode ? "bg-purple-500/30" : "bg-purple-200/30"}`}
@@ -125,7 +125,7 @@ const EnrollPage = ({ darkMode }) => {
         />
 
         <div className="relative max-w-7xl mx-auto grid md:grid-cols-3 gap-8 z-10">
-          {/* SUMMARY CARD */}
+          
           <div
             className={`p-6 rounded-xl shadow-xl h-fit
             ${darkMode ? "bg-gray-900 text-gray-100" : "bg-white text-gray-900"}
@@ -159,7 +159,7 @@ const EnrollPage = ({ darkMode }) => {
             </div>
           </div>
 
-          {/* FORM CARD */}
+          
           <div
             className={`md:col-span-2 p-6 sm:p-8 md:p-10 rounded-xl shadow-xl
             ${darkMode ? "bg-gray-800 text-gray-100" : "bg-white text-gray-900"} 
@@ -170,7 +170,7 @@ const EnrollPage = ({ darkMode }) => {
                 <h2 className="text-3xl font-bold mb-6 text-center md:text-left">
                   User Information
                 </h2>
-                {/* User info inputs */}
+                
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                   {["fullName", "email", "phone", "country"].map((field) => (
                     <div key={field} className="flex flex-col">
@@ -207,7 +207,7 @@ const EnrollPage = ({ darkMode }) => {
                   ))}
                 </div>
 
-                {/* Gender select */}
+                
                 <div className="flex flex-col mb-6">
                   <label
                     htmlFor="gender"
@@ -243,7 +243,7 @@ const EnrollPage = ({ darkMode }) => {
                   )}
                 </div>
 
-                {/* Step 1 buttons */}
+               
                 <div className="flex flex-col sm:flex-row gap-4 mt-4">
                   <button
                     onClick={() => validateUserInfo() && setStep(2)}
@@ -262,7 +262,7 @@ const EnrollPage = ({ darkMode }) => {
               </>
             )}
 
-            {/* STEP 2 - ENROLLMENT / PAYMENT */}
+           
             {step === 2 && (
               <div
                 className={`p-4 rounded-xl shadow-inner ${
@@ -350,7 +350,7 @@ const EnrollPage = ({ darkMode }) => {
           </div>
         </div>
 
-        {/* SUCCESS MODAL */}
+        
         {showSuccessModal && (
           <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
             <div

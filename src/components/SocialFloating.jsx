@@ -7,7 +7,7 @@ const SocialFloating = () => {
       
       {/* WhatsApp */}
       <a
-        href="https://wa.me/919368979367" // replace YOUR_NUMBER with country code + number
+        href="https://wa.me/919368979367" 
         target="_blank"
         rel="noopener noreferrer"
         className="
@@ -23,8 +23,7 @@ const SocialFloating = () => {
 
       {/* Instagram */}
       <a
-        href="https://www.instagram.com/brahma_yogapeeth?igsh=MW42bWlxMzJsMmtzZg%3D%3D&utm_source=qr" // replace with your Instagram link
-        target="_blank"
+        href="https://www.instagram.com/brahma_yogapeeth?igsh=MW42bWlxMzJsMmtzZg%3D%3D&utm_source=qr" 
         rel="noopener noreferrer"
         className="
           bg-pink-500 hover:bg-pink-600

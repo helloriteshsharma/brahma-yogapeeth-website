@@ -12,7 +12,6 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
     if (saved === "true") setShowModal(true);
   }, [storageKey]);
 
-  // Determine if feedback is long
   const { isLong, shortText } = useMemo(() => {
     const words = testimonial.feedback.split(" ");
     const long = words.length > 45;
@@ -29,18 +28,16 @@ const TestimonialCard = memo(({ testimonial, darkMode }) => {
 
   const handleCloseModal = () => {
     setShowModal(false);
-    localStorage.removeItem(storageKey); // Clear storage so user can reopen later if needed
+    localStorage.removeItem(storageKey); 
   };
 
   return (
     <>
-      {/* Card */}
       <div
         className={`border rounded-2xl shadow-lg transition-all flex flex-col h-full w-full
           ${darkMode ? "border-indigo-400 bg-gray-800 text-gray-200" : "border-orange-400 bg-white text-gray-900"}
           hover:scale-105 hover:shadow-2xl`}
       >
-        {/* Circular Image */}
         <div className="w-28 h-28 mx-auto mt-4 overflow-hidden rounded-full border-4 border-gray-200">
           <img
             src={testimonial.photoUrl}

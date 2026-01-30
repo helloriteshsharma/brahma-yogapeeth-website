@@ -6,7 +6,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
   );
   const current = images[index];
 
-  // Lock scroll
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -15,7 +14,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
     };
   }, []);
 
-  // Keyboard navigation
   const handleKey = useCallback(
     (e) => {
       if (e.key === "Escape") onClose();
@@ -43,14 +41,12 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
       aria-modal="true"
       role="dialog"
     >
-      {/* Background overlay */}
       <div
         className="absolute inset-0 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden
       />
 
-      {/* Main content */}
       <div className="relative z-10 w-full flex flex-col items-center">
         {/* Close button */}
         <button
@@ -61,7 +57,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
           ✕
         </button>
 
-        {/* Previous button */}
         <button
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
           disabled={index === 0}
@@ -71,7 +66,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
           ‹
         </button>
 
-        {/* Next button */}
         <button
           onClick={() => setIndex((i) => Math.min(images.length - 1, i + 1))}
           disabled={index === images.length - 1}
@@ -81,7 +75,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
           ›
         </button>
 
-        {/* Image display with fixed height and responsive width */}
         <div
           className="w-full max-w-[95vw] md:max-w-[80vw] flex justify-center items-center border-4 rounded-xl shadow-xl p-1 md:p-2 bg-black/20"
           style={{ height: "60vh", minHeight: "400px" }} // fixed height
@@ -94,7 +87,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
           />
         </div>
 
-        {/* Title & description */}
         <div className="mt-2 md:mt-4 w-full max-w-[90vw] md:max-w-3xl text-center text-white">
           {current.title && (
             <div className="text-base md:text-lg font-semibold">{current.title}</div>
@@ -103,7 +95,6 @@ const Lightbox = ({ images = [], startIndex = 0, onClose, onJumpTo }) => {
             <div className="text-xs md:text-sm text-gray-200 mt-1">{current.description}</div>
           )}
 
-          {/* Thumbnails */}
           <div className="mt-2 md:mt-4 flex items-center justify-center gap-2 overflow-x-auto py-1 px-1">
             {images.map((img, i) => (
               <button

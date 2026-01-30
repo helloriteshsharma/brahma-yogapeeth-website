@@ -25,7 +25,6 @@ const MentorsPage = ({ darkMode }) => {
     }, 200);
   };
 
-  // Split into rows
   const rows = [];
   for (let i = 0; i < currentMentors.length; i += columns) {
     rows.push(currentMentors.slice(i, i + columns));
@@ -50,7 +49,6 @@ const MentorsPage = ({ darkMode }) => {
       />
 
       <div className="max-w-7xl mx-auto w-full px-6 md:px-24 pt-24 pb-28 relative z-10">
-        {/* Heading */}
         <div className="text-center mb-14">
           <h2 className="font-extrabold text-[clamp(1.6rem,3vw,2.8rem)] mb-4">
             Our{" "}
